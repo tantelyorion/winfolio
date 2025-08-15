@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Tantely orion</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg-dark: #000;
+      --accent-blue: #0078d7;
+      --text-light: #e8f1ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0 }
+    html, body { height: 100%; overflow: hidden }
+    
+    body {
+      background: var(--bg-dark);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+    }
+
+    /* Popup de confirmation */
+    .confirmation-popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .confirmation-box {
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 5px;
+      padding: 30px;
+      max-width: 600px;
+      width: 90%;
+      box-shadow: 0 0 20px rgba(0, 120, 215, 0.3);
+    }
+
+    .confirmation-title {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: var(--accent-blue);
+    }
+
+    .confirmation-message {
+      margin-bottom: 30px;
+      line-height: 1.6;
+      color: #ccc;
+    }
+
+    .confirmation-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+
+    .confirmation-btn {
+      padding: 10px 25px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: none;
+      font-weight: 600;
+      transition: all 0.2s;
+      min-width: 120px;
+    }
+
+    .btn-confirm {
+      background: var(--accent-blue);
+      color: white;
+    }
+
+    .btn-cancel {
+      background: #333;
+      color: white;
+    }
+
+    .confirmation-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Écran BIOS - Animations réalistes */
+    .bios-screen {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      color: #a0a0a0;
+      font-family: 'Courier New', monospace;
+      font-size: 16px;
+      padding: 20px;
+      line-height: 1.4;
+      z-index: 100;
+      display: none;
+      overflow: hidden;
+    }
+
+    .bios-line {
+      white-space: pre;
+      opacity: 0;
+      transform: translateY(5px);
+      animation: biosLineAppear 0.3s forwards;
+    }
+
+    @keyframes biosLineAppear {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bios-cursor {
+      display: inline-block;
+      width: 8px;
+      height: 16px;
+      background: #a0a0a0;
+      animation: blink 1s step-end infinite;
+      vertical-align: middle;
+      margin-left: 2px;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0 }
+    }
+
+    /* Écran de démarrage Windows */
+    .boot-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-dark);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 90;
+    }
+
+    .windows-logo {
+      font-size: 120px;
+      color: var(--accent-blue);
+      margin-bottom: 40px;
+      opacity: 0;
+      transform: scale(0.8);
+      filter: drop-shadow(0 0 15px rgba(0, 120, 215, 0.5));
+    }
+
+    .windows-logo.animate {
+      animation: logoFadeIn 1.5s ease-out forwards;
+    }
+
+    @keyframes logoFadeIn {
+      0% { opacity: 0; transform: scale(0.8); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .progress-bar {
+      width: 300px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+      opacity: 0;
+    }
+
+    .progress-bar.animate {
+      animation: progressFadeIn 0.5s ease-out 0.5s forwards;
+    }
+
+    @keyframes progressFadeIn {
+      to { opacity: 1 }
+    }
+
+    .progress-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      background: linear-gradient(to right, #0078d7, #00a8f0);
+      transition: width 0.1s linear;
+    }
+
+    .loading-text {
+      margin-top: 30px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+      opacity: 0;
+    }
+
+    .loading-text.animate {
+      animation: textFadeIn 0.5s ease-out 1s forwards;
+    }
+
+    @keyframes textFadeIn {
+      to { opacity: 1 }
+    }
+
+    /* Écran de bienvenue */
+    .welcome-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0078d7, #004e8c);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 80;
+      color: white;
+      text-align: center;
+    }
+
+    .welcome-title {
+      font-size: 32px;
+      margin-bottom: 20px;
+      font-weight: 300;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .welcome-title.animate {
+      animation: welcomeFadeIn 1s ease-out 0.3s forwards;
+    }
+
+    @keyframes welcomeFadeIn {
+      to { opacity: 1; transform: translateY(0) }
+    }
+
+    .welcome-message {
+      max-width: 80%;
+      line-height: 1.6;
+      opacity: 0;
+      transform: translateY(10px);
+      font-size: 18px;
+      margin-bottom: 30px;
+    }
+
+    .welcome-message.animate {
+      animation: welcomeFadeIn 1s ease-out 0.6s forwards;
+    }
+
+    .welcome-submessage {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+      opacity: 0;
+      animation: welcomeFadeIn 1s ease-out 0.9s forwards;
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .confirmation-box {
+        padding: 20px;
+      }
+      .confirmation-title {
+        font-size: 20px;
+      }
+      .windows-logo {
+        font-size: 80px;
+      }
+      .welcome-title {
+        font-size: 24px;
+      }
+      .welcome-message {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Popup de confirmation -->
+  <div class="confirmation-popup" id="confirmationPopup">
+    <div class="confirmation-box">
+      <div class="confirmation-title">
+        <i class="fas fa-exclamation-circle"></i> Accès au Portfolio
+      </div>
+      <div class="confirmation-message">
+        Vous êtes sur le point d'accéder au portfolio innovant de <strong>Tantely Orion</strong>.<br>
+        Cette expérience unique recrée l'environnement Windows XP pour présenter<br>
+        mes compétences et projets de manière originale et mémorable.
+      </div>
+      <div class="confirmation-buttons">
+        <button class="confirmation-btn btn-confirm" id="confirmBtn">
+          <i class="fas fa-check"></i> Entrer
+        </button>
+        <button class="confirmation-btn btn-cancel" id="cancelBtn">
+          <i class="fas fa-times"></i> Quitter
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Écran BIOS -->
+  <div class="bios-screen" id="biosScreen">
+    <div class="bios-line">American Megatrends (C) 2002</div>
+    <div class="bios-line">BIOS Version P4.0</div>
+    <div class="bios-line">CPU: Intel(R) Pentium(R) 4 2.4GHz</div>
+    <div class="bios-line">Memory Test: 1048576K OK</div>
+    <div class="bios-line">Detecting IDE Drives...</div>
+    <div class="bios-line">IDE Primary Master: WDC WD800JB-00ETA0</div>
+    <div class="bios-line">IDE Secondary Master: HL-DT-ST CD-RW GCE-8483B</div>
+    <div class="bios-line">Initializing USB Controllers...</div>
+    <div class="bios-line">USB Devices: 1 Keyboard, 1 Mouse</div>
+    <div class="bios-line">Press DEL to enter SETUP, F8 for Boot Menu</div>
+    <div class="bios-line" id="biosLastLine">Starting Windows XP...<span class="bios-cursor">_</span></div>
+  </div>
+
+  <!-- Écran de démarrage Windows -->
+  <div class="boot-screen" id="bootScreen">
+    <div class="windows-logo" id="windowsLogo">
+      <i class="fab fa-windows"></i>
+    </div>
+    <div class="progress-bar" id="progressBar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+    <div class="loading-text" id="loadingText">
+      Démarrage de Windows...
+    </div>
+  </div>
+
+  <!-- Écran de bienvenue -->
+  <div class="welcome-screen" id="welcomeScreen">
+    <h1 class="welcome-title" id="welcomeTitle">Bienvenue dans mon univers</h1>
+    <p class="welcome-message" id="welcomeMessage">
+      Chargement du portfolio de <strong>Tantely Orion</strong> en cours...<br>
+      Préparation des projets et réalisations qui définissent mon parcours
+    </p>
+    <p class="welcome-submessage">
+      L'innovation rencontre la nostalgie - Prêt à découvrir mon travail
+    </p>
+  </div>
+
+  <audio id="startupSound" src="assets/Microsoft Windows XP Startup Sound.mp3" preload="auto"></audio>
+
+  <script>
+    // Éléments DOM
+    const confirmationPopup = document.getElementById('confirmationPopup');
+    const confirmBtn = document.getElementById('confirmBtn');
+    const cancelBtn = document.getElementById('cancelBtn');
+    const biosScreen = document.getElementById('biosScreen');
+    const bootScreen = document.getElementById('bootScreen');
+    const windowsLogo = document.getElementById('windowsLogo');
+    const progressBar = document.getElementById('progressBar');
+    const progressFill = document.getElementById('progressFill');
+    const loadingText = document.getElementById('loadingText');
+    const welcomeScreen = document.getElementById('welcomeScreen');
+    const welcomeTitle = document.getElementById('welcomeTitle');
+    const welcomeMessage = document.getElementById('welcomeMessage');
+    const startupSound = document.getElementById('startupSound');
+    const biosLines = document.querySelectorAll('.bios-line');
+    const biosLastLine = document.getElementById('biosLastLine');
+
+    // Configuration
+    const config = {
+      biosLineDelay: 200,       // Délai entre chaque ligne BIOS
+      biosDuration: 3000,       // Durée totale BIOS
+      bootDelay: 500,           // Délai avant démarrage animation
+      soundDelay: 1500,         // Délai avant son
+      progressDuration: 4000,   // Durée barre de progression
+      welcomeDelay: 1000,       // Délai avant écran bienvenue
+      welcomeDuration: 3000,    // Durée affichage bienvenue
+      redirectDelay: 1000       // Délai avant redirection
+    };
+
+    // Initialisation
+    document.addEventListener('DOMContentLoaded', () => {
+      // Gestion des boutons de confirmation
+      confirmBtn.addEventListener('click', startBiosSequence);
+      cancelBtn.addEventListener('click', () => {
+        // Redirection vers une page neutre
+        window.location.href = 'about:blank';
+      });
+    });
+
+    function startBiosSequence() {
+      // Masquer la popup de confirmation
+      confirmationPopup.style.opacity = '0';
+      setTimeout(() => {
+        confirmationPopup.style.display = 'none';
+        
+        // Afficher l'écran BIOS
+        biosScreen.style.display = 'block';
+        
+        // Animer les lignes BIOS une par une
+        animateBiosLines();
+        
+        // Démarrer la séquence complète après l'animation BIOS
+        setTimeout(startBootSequence, config.biosDuration);
+      }, 500);
+    }
+
+    function animateBiosLines() {
+      biosLines.forEach((line, index) => {
+        setTimeout(() => {
+          line.style.animation = `biosLineAppear 0.3s forwards ${index * 0.05}s`;
+          
+          // Pour la dernière ligne, ajouter le curseur clignotant
+          if (index === biosLines.length - 1) {
+            setTimeout(() => {
+              biosLastLine.innerHTML = 'Starting Windows XP...<span class="bios-cursor">_</span>';
+            }, 300);
+          }
+        }, index * config.biosLineDelay);
+      });
+    }
+
+    function startBootSequence() {
+      // Transition écran BIOS -> Boot
+      biosScreen.style.opacity = '0';
+      setTimeout(() => {
+        biosScreen.style.display = 'none';
+        bootScreen.style.display = 'flex';
+        
+        // Démarrer les animations
+        setTimeout(() => {
+          windowsLogo.classList.add('animate');
+          progressBar.classList.add('animate');
+          loadingText.classList.add('animate');
+          
+          // Jouer le son de démarrage (après interaction utilisateur)
+          setTimeout(() => {
+            playStartupSound();
+          }, config.soundDelay);
+          
+          // Animer la barre de progression
+          animateProgressBar();
+          
+          // Passer à l'écran de bienvenue
+          setTimeout(showWelcomeScreen, config.progressDuration);
+        }, config.bootDelay);
+      }, 500);
+    }
+
+    function playStartupSound() {
+      startupSound.volume = 0.5;
+      const playPromise = startupSound.play();
+      
+      if (playPromise !== undefined) {
+        playPromise.catch(e => {
+          console.log("Erreur lecture son:", e);
+        });
+      }
+    }
+
+    function animateProgressBar() {
+      let width = 0;
+      const interval = setInterval(() => {
+        width += 1;
+        progressFill.style.width = width + '%';
+        if (width >= 100) {
+          clearInterval(interval);
+        }
+      }, config.progressDuration / 100);
+    }
+
+    function showWelcomeScreen() {
+      bootScreen.style.opacity = '0';
+      setTimeout(() => {
+        bootScreen.style.display = 'none';
+        welcomeScreen.style.display = 'flex';
+        
+        // Animer les éléments
+        setTimeout(() => {
+          welcomeTitle.classList.add('animate');
+          welcomeMessage.classList.add('animate');
+          
+          // Rediriger vers la page principale
+          setTimeout(() => {
+            window.location.href = 'main.html';
+          }, config.welcomeDuration + config.redirectDelay);
+        }, 100);
+      }, 500);
+    }
+  </script>
+</body>
+</html>

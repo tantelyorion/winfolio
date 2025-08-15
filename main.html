@@ -1,0 +1,2764 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tantely Orion</title>
+    <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Barre des tâches -->
+    <div class="taskbar">
+        <div class="start-menu">
+            <button class="start-button">
+                <i class="fab fa-windows"></i> Démarrer
+            </button>
+            <div class="start-menu-content">
+                <div class="menu-item" data-window="about">
+                    <i class="fas fa-user"></i> À propos
+                </div>
+                <div class="menu-item" data-window="skills">
+                    <i class="fas fa-code"></i> Compétences
+                </div>
+                <div class="menu-item" data-window="experience">
+                    <i class="fas fa-briefcase"></i> Expérience
+                </div>
+                <div class="menu-item" data-window="education">
+                    <i class="fas fa-graduation-cap"></i> Éducation
+                </div>
+                <div class="menu-item" data-window="projects">
+                    <i class="fas fa-folder-open"></i> Projets
+                </div>
+                <div class="menu-item" data-window="media">
+                    <i class="fas fa-newspaper"></i> Médias & Presse
+                </div>
+                <div class="menu-item" data-window="contact">
+                    <i class="fas fa-envelope"></i> Contact
+                </div>
+                <div class="menu-item" data-window="notepad">
+                    <i class="fas fa-note-sticky"></i> Bloc‑notes
+                </div>
+                <div class="menu-item" data-window="browser">
+                    <img src="assets/chrome.png" style="height: 16px;">Web Browser
+                </div>
+                <div class="menu-item" data-window="calculator">
+                    <i class="fas fa-calculator"></i> Calculatrice
+                </div>
+                <div class="menu-item" data-window="snake">
+                    <i class="fas fa-gamepad"></i> Snake
+                </div>
+                <div class="menu-item" data-window="paint">
+                    <i class="fas fa-paint-brush"></i> Paint
+                </div>
+                <div class="menu-item" data-window="todo">
+                    <i class="fas fa-list-check"></i> To‑Do
+                </div>
+                <div class="menu-item" data-window="mediaplayer">
+                    <i class="fas fa-photo-video"></i> Media Player
+                </div>
+                <div class="menu-item" data-window="terminal">
+                    <i class="fas fa-terminal"></i> Terminal
+                </div>
+                <div class="menu-item" data-window="download">
+                    <i class="fas fa-download"></i> Télécharger Code Source
+                </div>
+                <div class="menu-separator"></div>
+                <div class="menu-item" id="shutdown">
+                    <i class="fas fa-power-off"></i> Éteindre
+                </div>
+            </div>
+        </div>
+        <div class="taskbar-icons">
+            <div class="taskbar-icon active" data-window="about">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="taskbar-icon" data-window="skills">
+                <i class="fas fa-code"></i>
+            </div>
+            <div class="taskbar-icon" data-window="experience">
+                <i class="fas fa-briefcase"></i>
+            </div>
+            <div class="taskbar-icon" data-window="projects">
+                <i class="fas fa-folder-open"></i>
+            </div>
+            <div class="taskbar-icon" data-window="education">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <div class="taskbar-icon" data-window="media">
+                <i class="fas fa-newspaper"></i>
+            </div>
+            <div class="taskbar-icon" data-window="contact">
+                <i class="fas fa-envelope"></i>
+            </div>
+        </div>
+        <div class="system-tray">
+            <div class="tray-icon">
+                <i class="fas fa-wifi"></i>
+            </div>
+            <div class="tray-icon">
+                <i class="fas fa-volume-up"></i>
+            </div>
+            <div class="tray-time">
+                <span id="time">15:42</span>
+                <span id="date">14/08/2023</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bureau avec icônes -->
+    <div class="desktop">
+        <div class="desktop-icon" data-window="about">
+            <img src="assets/profile.png" alt="À propos">
+            <span>À propos.exe</span>
+        </div>
+        <div class="desktop-icon" data-window="skills">
+            <img src="assets/computer.png" alt="Compétences">
+            <span>Compétences.exe</span>
+        </div>
+        <div class="desktop-icon" data-window="experience">
+            <img src="assets/pro.png" alt="Expérience">
+            <span>Expérience.exe</span>
+        </div>
+        <div class="desktop-icon" data-window="projects">
+            <img src="assets/projet.png" alt="Projets">
+            <span>Projets.exe</span>
+        </div>
+        <div class="desktop-icon" data-window="media">
+            <img src="assets/newsmedia.png" alt="Médias">
+            <span>Médias.exe</span>
+        </div>
+        <div class="desktop-icon" data-window="contact">
+            <img src="assets/contact.png" alt="Contact">
+            <span>Contact.exe</span>
+        </div>
+        <div class="desktop-icon" data-window="browser" title="Navigateur Web">
+            <img src="assets/chrome.png" alt="Navigateur">
+            <span>Web Browser.exe</span>
+        </div>
+        <div class="desktop-icon" data-window="education">
+            <img src="assets/education.png" alt="Éducation">
+            <span>Éducation.exe</span>
+        </div>
+
+    </div>
+
+    <!-- Fenêtre À propos -->
+    <div class="window" id="about-window" data-window="about">
+        <div class="window-header">
+            <div class="window-icon"><i class="fas fa-user"></i></div>
+            <div class="window-title">À propos.exe</div>
+            <div class="window-controls">
+                <button class="minimize">−</button>
+                <button class="maximize">□</button>
+                <button class="close">×</button>
+            </div>
+        </div>
+        <div class="window-content">
+            <div class="about-container">
+                <div class="about-left">
+                    <img src="assets/face.jpg" alt="Jean Dev" class="profile-pic">
+                    <div class="social-links">
+                        <a href="https://github.com/tantelyorion" class="social-link" target="_blank"><i
+                                class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/herindrainy-tantely-2a625023a" class="social-link"
+                            target="_blank"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://x.com/HerindrainyT" class="social-link" target="_blank"><i
+                                class="fab fa-twitter"></i></a>
+                        <a href="https://mastodon.social/@tantelyorion9" class="social-link" target="_blank"><i
+                                class="fa-brands fa-mastodon"></i></a>
+                    </div>
+                </div>
+                <div class="about-right">
+                    <h1>Tantely Orion</h1>
+                    <h2>Développeur Full Stack Web & Android</h2>
+                    <p class="about-text">
+                        De mon vrai nom <strong>HERINDRAINY Tantely Andrianambinina</strong>, je conçois et développe des applications web et mobiles performantes et intuitives. 
+Spécialisé en JavaScript (React, Node.js) et en développement Android (Kotlin), j’aime relever des défis techniques et créer des expériences utilisateur uniques.  
+Autodidacte en développement web et mobile, j’ai construit mes compétences grâce à un apprentissage continu et à la réalisation de projets variés.
+                    </p>
+                    <div class="about-details">
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Antananarivo, Madagascar</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>tantelyorion.dev@proton.me</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+261 38 57 788 44</span>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span>Autodidacte en Développement Web & Mobile</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="window-status-bar">
+            <div class="status-item"><i class="fas fa-globe"></i> En ligne</div>
+            <div class="status-item"><i class="fas fa-battery-three-quarters"></i> 82%</div>
+        </div>
+    </div>
+
+    <!-- Fenêtre Compétences -->
+    <div class="window" id="skills-window" data-window="skills">
+        <div class="window-header">
+            <div class="window-icon"><i class="fas fa-code"></i></div>
+            <div class="window-title">Compétences.exe</div>
+            <div class="window-controls">
+                <button class="minimize">−</button>
+                <button class="maximize">□</button>
+                <button class="close">×</button>
+            </div>
+        </div>
+        <div class="window-tabs">
+            <button class="tab-button active" data-tab="web">Développement Web</button>
+            <button class="tab-button" data-tab="mobile">Mobile</button>
+            <button class="tab-button" data-tab="other">Autres</button>
+        </div>
+        <div class="window-content">
+            <div class="tab-content active" data-tab="web">
+                <div class="skill-category">
+                    <h3><i class="fab fa-js"></i> Frontend</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-name">HTML5/CSS3</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 95%"></div>
+                            </div>
+                            <div class="skill-percent">95%</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">JavaScript (ES6+)</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 90%"></div>
+                            </div>
+                            <div class="skill-percent">90%</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">React.js</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 65%"></div>
+                            </div>
+                            <div class="skill-percent">65%</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">Vue.js</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 75%"></div>
+                            </div>
+                            <div class="skill-percent">75%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3><i class="fas fa-server"></i> Backend</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-name">Node.js</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 53%"></div>
+                            </div>
+                            <div class="skill-percent">53%</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">Express</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 50%"></div>
+                            </div>
+                            <div class="skill-percent">50%</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">PHP</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 70%"></div>
+                            </div>
+                            <div class="skill-percent">70%</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">Python</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 50%"></div>
+                            </div>
+                            <div class="skill-percent">50%</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">MySQL/MongoDB</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 80%"></div>
+                            </div>
+                            <div class="skill-percent">80%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" data-tab="mobile">
+                <div class="skill-category">
+                    <h3><i class="fab fa-android"></i> Android</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-name">Kotlin</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 59%"></div>
+                            </div>
+                            <div class="skill-percent">59%</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">Jetpack Compose</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 53%"></div>
+                            </div>
+                            <div class="skill-percent">53%</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">Android SDK</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 52%"></div>
+                            </div>
+                            <div class="skill-percent">52%</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">Firebase</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 60%"></div>
+                            </div>
+                            <div class="skill-percent">60%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3><i class="fas fa-mobile-alt"></i> Cross-platform</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-name">Flutter</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 70%"></div>
+                            </div>
+                            <div class="skill-percent">70%</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">React Native</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 65%"></div>
+                            </div>
+                            <div class="skill-percent">65%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" data-tab="other">
+                <div class="skill-category">
+                    <h3><i class="fas fa-tools"></i> Outils & Méthodologies</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-name">Git/GitHub</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 60%"></div>
+                            </div>
+                            <div class="skill-percent">60%</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">Docker</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 39%"></div>
+                            </div>
+                            <div class="skill-percent">39%</div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="skill-name">UI/UX Design</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 46%"></div>
+                            </div>
+                            <div class="skill-percent">46%</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3><i class="fas fa-language"></i> Langues</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">
+                            <div class="skill-name">Malagasy</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 100%"></div>
+                            </div>
+                            <div class="skill-percent">Langue maternelle</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">Francais</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 20%"></div>
+                            </div>
+                            <div class="skill-percent">Intermédiaire</div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-name">English</div>
+                            <div class="skill-bar">
+                                <div class="skill-level" style="width: 6%"></div>
+                            </div>
+                            <div class="skill-percent">Notions</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="window-status-bar">
+            <div class="status-item"><i class="fas fa-code-branch"></i> Version 2.3.1</div>
+            <div class="status-item"><i class="fas fa-sync-alt"></i> Synchronisé</div>
+        </div>
+    </div>
+
+    <!-- Fenêtre Expérience -->
+    <div class="window" id="experience-window" data-window="experience">
+        <div class="window-header">
+            <div class="window-icon"><i class="fas fa-briefcase"></i></div>
+            <div class="window-title">Expérience.exe</div>
+            <div class="window-controls">
+                <button class="minimize">−</button>
+                <button class="maximize">□</button>
+                <button class="close">×</button>
+            </div>
+        </div>
+        <div class="window-content">
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div class="experience-title">Développeur Full Stack</div>
+                    <div class="experience-date">16 Septembre 2024 - Présent</div>
+                </div>
+                <div class="experience-company">
+                    <i class="fas fa-building"></i>
+                    <span>DATAJET, Antananarivo</span>
+                </div>
+                <div class="experience-description">
+                    <p>Développement et maintenance d’applications web et mobiles dans le cadre de projets internes à
+                        l’entreprise. Conception de l’architecture front-end et back-end, intégration des
+                        fonctionnalités, optimisation des performances et déploiement des solutions.</p>
+                    <br>
+                    <p style="font-weight: bold;">Réalisations clés :</p>
+                    <br>
+                    <ul>
+                        <li>Développement d’une plateforme SaaS interne avec React (front-end) et Node.js</li>
+                        <li>Développement d’une plateforme de finances avec PHP/MySQL et Python</li>
+                        <li>Mise en place de bonnes pratiques CI/CD</li>
+                    </ul>
+                </div>
+                <div class="experience-skills">
+                    <span class="experience-skill">React</span>
+                    <span class="experience-skill">Node.js</span>
+                    <span class="experience-skill">MySQL</span>
+                    <span class="experience-skill">Python</span>
+                    <span class="experience-skill">Laravel</span>
+                    <span class="experience-skill">REST API</span>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div class="experience-title">Développeur Web & Android Freelance</div>
+                    <div class="experience-date">2023 - Now</div>
+                </div>
+                <div class="experience-company">
+                    <i class="fas fa-building"></i>
+                    <span> </span>
+                </div>
+                <div class="experience-description">
+                    <p>En tant que développeur freelance, je conçois et développe des applications Android natives et
+                        des solutions web pour divers clients, en prenant en charge l’intégralité du cycle de
+                        développement : analyse des besoins, conception, développement, tests et mise en ligne.</p>
+
+                </div>
+                <div class="experience-skills">
+                    <span class="experience-skill">Kotlin</span>
+                    <span class="experience-skill">Android SDK</span>
+                    <span class="experience-skill">Java</span>
+                    <span class="experience-skill">React Native</span>
+                    <span class="experience-skill">Flutter</span>
+                    <span class="experience-skill">Cordova</span>
+                </div>
+            </div>
+
+            <div class="experience-item">
+                <div class="experience-header">
+                    <div class="experience-title">Formateur en Développement Web & Initiation à la Programmation</div>
+                    <div class="experience-date">Novembre 2022 – Décembre 2023</div>
+                </div>
+                <div class="experience-company">
+                    <i class="fas fa-building"></i>
+                    <span>Millennial Academy – Antananarivo</span>
+                </div>
+                <div class="experience-description">
+                    <p>En tant que formateur, j’ai accompagné et formé des étudiants et jeunes professionnels aux bases
+                        et aux techniques avancées du développement web et de la programmation.
+                        Mon rôle a consisté à transmettre des connaissances techniques, à superviser des projets
+                        pratiques et à préparer les apprenants aux exigences du marché numérique.</p>
+                    <!--br>
+                        <p style="font-weight: bold;">Missions principales</p>
+                        <br>
+                    <ul>
+                        <li>Conception et animation de cours en HTML, CSS, JavaScript, PHP/MySQL</li>
+                        <li>Initiation à la programmation (logique algorithmique, structures de données, bonnes pratiques)</li>
+                        <li>Encadrement de projets pratiques individuels et collectifs</li>
+                        <li>Utilisation d’outils et environnements modernes (VS Code, Git/GitHub, serveurs locaux)</li>
+                    </ul-->
+                </div>
+                <div class="experience-skills">
+                    <span class="experience-skill">PHP/MySQL</span>
+                    <span class="experience-skill">HTML/CSS/Js</span>
+                    <span class="experience-skill">Git</span>
+                    <span class="experience-skill">Wordpress</span>
+                    <span class="experience-skill">Bootstrap</span>
+                    <span class="experience-skill">VS Code</span>
+                </div>
+            </div>
+
+        </div>
+        <div class="window-status-bar">
+            <div class="status-item"><i class="fas fa-history"></i> Mis à jour: 01/06/2023</div>
+            <div class="status-item"><i class="fas fa-user-tie"></i> 5+ ans d'expérience</div>
+        </div>
+    </div>
+
+    <!-- Fenêtre Projets -->
+    <div class="window" id="projects-window" data-window="projects">
+        <div class="window-header">
+            <div class="window-icon"><i class="fas fa-folder-open"></i></div>
+            <div class="window-title">Projets.exe</div>
+            <div class="window-controls">
+                <button class="minimize">−</button>
+                <button class="maximize">□</button>
+                <button class="close">×</button>
+            </div>
+        </div>
+        <div class="window-tabs">
+            <button class="tab-button active" data-tab="web-projects">Web</button>
+            <button class="tab-button" data-tab="mobile-projects">Mobile</button>
+            <button class="tab-button" data-tab="open-source">Open Source</button>
+        </div>
+        <div class="window-content">
+            <div class="tab-content active" data-tab="web-projects">
+                <div class="projects-grid">
+
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/img/enigram.jpg">
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Enigram</h3>
+                            <p class="project-description">
+                                Enigram est une nouvelle génération de réseau social qui réinvente la manière de
+                                communiquer en ligne. Chaque message est automatiquement transformé en QR Code, rendant
+                                le contenu invisible jusqu’à ce qu’il soit scanné. L’objectif est de stimuler la
+                                curiosité, la réflexion et la confidentialité, tout en offrant une expérience sociale
+                                unique.
+                                NB : Projet dirigé et créé par moi-même.
+                            </p>
+                            <div class="project-links">
+                                <a href="https://www.enigram.site" class="project-link"><i
+                                        class="fas fa-external-link-alt"></i> Join</a>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/img/akor.jpg">
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">AKOR</h3>
+                            <p class="project-description">
+                                Akor est un réseau social opensource, permettant de publier des images, photos, vidéos
+                                et échanger des messages.
+                                NB : Projet dirigé et créé par moi-même.
+                                Status : Edition en cours de developpement
+                            </p>
+                            <div class="project-links">
+                                <a href="https://github.com/tantelyorion/akor" class="project-link"><i
+                                        class="fab fa-github"></i> Code Source</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/img/orionradio.jpg">
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">ORION Radio</h3>
+                            <p class="project-description">
+                                Lancée officiellement le 3 juillet 2025 à Antananarivo, Orion Radio est une radio en
+                                ligne évangélique dédiée à inspirer et accompagner les jeunes dans leur développement
+                                personnel et spirituel. Elle propose des contenus positifs, éducatifs et motivants,
+                                centrés sur les valeurs humaines et spirituelles.
+
+                                Le nom ORION signifie Onde de Réveil Intellectuel et d’Ouverture Noble, reflétant la
+                                vision du projet : éveiller les esprits, nourrir l’âme et encourager une vie fondée sur
+                                les valeurs humaines.
+                            </p>
+                            <div class="project-links">
+                                <a href="https://www.orionradio.org" class="project-link"><i
+                                        class="fas fa-external-link-alt"></i> Ecoutez</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/img/marstv.jpg">
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Mars TV</h3>
+                            <p class="project-description">
+                                Mars TV est mon projet personnel de Web TV, conçu pour promouvoir la culture, la
+                                science, l’entrepreneuriat et l’éveil de la mentalité entrepreneuriale. L’objectif est
+                                de créer un espace accessible en ligne pour informer, inspirer et sensibiliser le public
+                                à travers des contenus éducatifs, culturels et entrepreneuriaux.
+
+                                Mon rôle : Créateur et développeur de la plateforme, responsable de la conception, du
+                                développement et de la diffusion des contenus.
+
+                                Technologies utilisées : PHP/MySQL, HTML/CSS/JS, système de gestion de vidéos et
+                                playlists, responsive design.
+                            </p>
+                            <div class="project-links">
+                                <a href="https://marstv.orionradio.org" class="project-link"><i
+                                        class="fas fa-external-link-alt"></i> Visitez</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/img/miahyshop-bg.jpg">
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Miahy Shop</h3>
+                            <p class="project-description">
+                                Miahy Shop est une boutique en ligne créée avec ma femme, permettant de vendre et
+                                d’acheter divers produits de consommation à Madagascar. Le projet inclut la gestion des
+                                produits, catégories, commandes et paiements en ligne, offrant une expérience simple et
+                                pratique pour les clients.
+
+                                Mon rôle : Développement complet de la plateforme, intégration du système de paiement et
+                                mise en place de la gestion des commandes.
+
+                                Technologies utilisées : PHP/MySQL, HTML/CSS/JS,
+                            </p>
+
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/img/raketop.png">
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">RAKETOP</h3>
+                            <p class="project-description">
+                                RakeTop était une plateforme de partage de vidéos, similaire à YouTube, mais entièrement
+                                centrée sur le contenu religieux et évangélique. Les utilisateurs pouvaient suivre des
+                                vidéos d’enseignements, des chants spirituels, et découvrir les nouveautés publiées par
+                                différents artistes et chanteurs évangéliques.
+
+                                Mon rôle : Créateur et développeur de la plateforme, responsable de la conception, du
+                                développement et de la mise en ligne.
+
+                                Durée du projet : Actif pendant 1 an avant fermeture pour raisons financières.
+                            </p>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="tab-content" data-tab="mobile-projects">
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/img/oriontshare.jpg" alt="ORIONt Share">
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">ORIONt Share</h3>
+                            <p class="project-description">
+                                Oriont Share est une application Android simple et rapide permettant le transfert de
+                                fichiers entre deux appareils sans connexion Internet, en utilisant la technologie Wi-Fi
+                                Direct. Conçue comme une alternative légère à Xender, elle offre une interface intuitive
+                                et des performances optimisées pour les échanges locaux.
+                            </p>
+                            <div class="project-links">
+                                <a href="https://www.facebook.com/oriontshare/" class="project-link"><i
+                                        class="fas fa-link"></i> Link</a>
+                                <a href="https://www.facebook.com/groups/220741256547449" class="project-link"><i
+                                        class="fas fa-link"></i> App</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/img/hiranankizy.jpg" alt="Hiran'Ankizy">
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Hiran'Ankizy</h3>
+                            <p class="project-description">
+                                Hiran’Ankizy est une application mobile de chants pour enfants de l’Église Adventiste à
+                                Madagascar, développée en partenariat avec la FMSE et l’Imprimerie Adventiste. J’ai
+                                dirigé le projet en tant que créateur du Groupe Tantely Orion, supervisant toutes les
+                                étapes de sa conception à sa mise en production.
+                            </p>
+                            <!--div class="project-links">
+                                <a href="#" class="project-link"><i class="fas fa-external-link-alt"></i> Live Demo</a>
+                                <a href="#" class="project-link"><i class="fab fa-github"></i> Code Source</a>
+                            </div-->
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/img/t041.jpg" alt="ORIONt Share">
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">T041</h3>
+                            <p class="project-description">
+                                T041 est un chatbot basique conçu pour répondre à des questions via un dialogue simple.
+                                Contrairement aux chatbots avancés, il n’utilise pas de NLP ni d’apprentissage
+                                automatique : toutes les réponses sont préchargées dans des fichiers JSON.
+
+                                Le projet a été développé avec HTML, CSS et JavaScript, dans le but de compiler
+                                l’application en APK via Cordova ou Capacitor, afin de permettre une utilisation mobile
+                                et hors ligne.
+                                <br>
+                                Mon rôle : Créateur unique du projet, responsable de la conception, du développement, de
+                                la structure des données et de l’intégration pour usage mobile.
+                                <br>
+                                Objectif : Offrir un chatbot léger, rapide et entièrement autonome, idéal pour une
+                                application mobile sans connexion internet pour Madagascar.
+                            </p>
+
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/img/hm.jpg" alt="QuickPay">
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Hery Mifanandrina – Conversion en application mobile</h3>
+                            <p class="project-description">
+                                En collaboration avec Adventist World Radio (AWR) et l’Imprimerie Adventiste Madagascar,
+                                notre groupe, fondé par moi-même, a mené la conversion du livre évangélique Hery
+                                Mifanandrina en application mobile interactive.
+
+                                En tant que chef de projet, j’ai supervisé toutes les étapes : planification, conception
+                                de l’interface, intégration du contenu, développement technique et publication de
+                                l’application. L’objectif est de rendre le contenu spirituel accessible de manière
+                                pratique et moderne sur mobile, tout en préservant la richesse et la structure du texte
+                                original.
+                            </p>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" data-tab="open-source">
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/img/uhide.jpg">
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Uhide – Outil de gestion des ports USB (Open Source)</h3>
+                            <p class="project-description">
+                                Uhide est un outil simple et efficace pour bloquer ou débloquer les ports USB sur
+                                Windows. Il permet de protéger vos fichiers sensibles en restreignant l’accès aux clés
+                                USB et en prévenant les intrusions non autorisées.
+
+                                Mon rôle : Créateur et développeur de l’outil, responsable de la conception, du
+                                développement et de la distribution open source.
+                            </p>
+                            <div class="project-links">
+
+                                <a href="https://github.com/tantelyorion/uhide/" class="project-link"><i
+                                        class="fab fa-github"></i> GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/img/varatra.jpg" alt="Kotlin Extensions">
+                        </div>
+                        <div class="project-content">
+                            <h3 class="project-title">Varatra.bat</h3>
+                            <p class="project-description">
+                                VARATRA.bat est un script batch Windows permettant de verrouiller ou déverrouiller
+                                l’écriture sur les lecteurs USB en un clic, renforçant ainsi la sécurité des postes de
+                                travail.
+
+                                Fonctionnalités clés : Verrouillage en écriture : empêche toute modification sur les
+                                périphériques USB, Déverrouillage : rétablit l’accès complet aux lecteurs USB, Détection
+                                automatique des périphériques connectés pour un choix rapide, Élévation automatique des
+                                droits administrateur pour un fonctionnement
+                            </p>
+                            <div class="project-links">
+
+                                <a href="https://github.com/tantelyorion/varatra.bat" class="project-link"><i
+                                        class="fab fa-github"></i> GitHub</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="window-status-bar">
+            <div class="status-item"><i class="fas fa-project-diagram"></i> 12 projets réalisés</div>
+            <div class="status-item"><i class="fas fa-star"></i> 4.8/5 évaluations moyennes</div>
+        </div>
+    </div>
+
+    <!-- Fenêtre Médias & Presse -->
+    <div class="window" id="media-window" data-window="media">
+        <div class="window-header">
+            <div class="window-icon"><i class="fas fa-newspaper"></i></div>
+            <div class="window-title">Médias & Presse.exe</div>
+            <div class="window-controls">
+                <button class="minimize">−</button>
+                <button class="maximize">□</button>
+                <button class="close">×</button>
+            </div>
+        </div>
+        <div class="window-tabs">
+            <button class="tab-button active" data-tab="press">Presse Écrite</button>
+            <button class="tab-button" data-tab="online">Médias en Ligne</button>
+            <button class="tab-button" data-tab="tv">Télévision & Radio</button>
+        </div>
+        <div class="window-content">
+            <div class="tab-content active" data-tab="press">
+                <div class="media-item">
+                    <div class="media-logo">
+                        <img src="assets/img/nc.jpg" alt="Le Monde">
+                    </div>
+                    <div class="media-content">
+                        <h3>No Comment</h3>
+                        <div class="media-date">19 août 2023</div>
+                        <div class="media-quote">
+                            "En quelques mois, Herindrainy Tantely Andrianambinina, dit Tantely Orion, est passé de la
+                            manutention de marchandises à la manipulation de JavaScript. Depuis, les entreprises
+                            étrangères s’arrachent ses prestations en développement, et des coaches en développement
+                            personnel le brandissent comme un exemple. Son parcours peut faire penser à celui d’un jeune
+                            transfuge de classe tout droit sorti d’un roman de Charles Dickens, une ascension pavée avec
+                            détermination."
+                        </div>
+                        <a href="https://www.nocomment.mg/tantely-orion-un-docker-devenu-developpeur-web"
+                            class="media-link">Lire l'article complet →</a>
+                    </div>
+                </div>
+
+                <div class="media-item">
+                    <div class="media-logo">
+                        <img src="assets/img/logo_midi_madagasikara.png" alt="Les Échos">
+                    </div>
+                    <div class="media-content">
+                        <h3>Midi Madagasikara</h3>
+                        <div class="media-date">25 août 2023 (p.5)</div>
+                        <div class="media-quote">
+                            "Malgré les difficultés qu'il a traversées, Herindrainy Tantely Andrianambinina a persévéré
+                            pour développer son réseau social baptisé "AKOR", qui présente certains avantages par
+                            rapport aux réseaux sociaux existants. Interview exclusive."
+                        </div>
+                        <a href="https://midi-madagasikara.mg/wp-content/uploads/2023/11/25AOUT2023.pdf"
+                            class="media-link">Lire l'article complet →</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" data-tab="online">
+                <div class="media-item">
+                    <div class="media-logo">
+                        <img src="assets/img/vaovaofarany.jpg" alt="TechCrunch">
+                    </div>
+                    <div class="media-content">
+                        <h3>Vaovao Farany - Fil d'Infos - Ofisialy</h3>
+                        <div class="media-date">27 mai 2023</div>
+                        <div class="media-quote">
+
+                        </div>
+                        <a href="https://www.facebook.com/share/p/19d97dFNHv/" class="media-link">Read full article
+                            →</a>
+                    </div>
+                </div>
+
+                <div class="media-item">
+                    <div class="media-logo">
+                        <img src="assets/img/seraseramada.jpg" alt="TechCrunch">
+                    </div>
+                    <div class="media-content">
+                        <h3>Serasera Mada</h3>
+                        <div class="media-date">24 mai 2023</div>
+                        <div class="media-quote">
+
+                        </div>
+                        <a href="https://www.facebook.com/share/p/19qHBfWTaC/" class="media-link">Read full article
+                            →</a>
+                    </div>
+                </div>
+
+
+            </div>
+
+            <div class="tab-content" data-tab="tv">
+                <div class="media-item">
+                    <div class="media-logo">
+                        <img src="assets/img/icm.jpg" alt="ICM">
+                    </div>
+                    <div class="media-content">
+                        <h3>ICM (Info Culture Media)</h3>
+                        <div class="media-date">22 mai 2023</div>
+                        <div class="media-quote">
+
+                        </div>
+                        <div class="media-video">
+                            <video width="100%" controls height="315" src="assets/img/tantelyorion.mp4" frameborder="0"
+                                allowfullscreen></video>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="media-item">
+                    <div class="media-logo">
+                        <img src="assets/img/rnm.jpg" alt="RNM">
+                    </div>
+                    <div class="media-content">
+                        <h3>Radio Madagasikara (RNM)</h3>
+                        <div class="media-date">22 Avril 2023</div>
+                        <div class="media-quote">
+                            J’ai été invité à participer au programme “Tanora Avahizo” sur Radio Madagasikara (RNM), où
+                            j’ai partagé mon expérience en développement de projets technologiques, entrepreneuriaux et
+                            culturels destinés aux jeunes.
+                        </div>
+                        <audio controls class="media-audio">
+                            <source src="assets/img/tantelyorion9.mp3" type="audio/mpeg">
+                            Votre navigateur ne supporte pas l'élément audio.
+                        </audio>
+                    </div>
+                </div>
+
+                <div class="media-item">
+                    <div class="media-logo">
+                        <img src="assets/img/studiosifaka.png" alt="RNM">
+                    </div>
+                    <div class="media-content">
+                        <h3>Studio Sifaka</h3>
+                        <div class="media-date">13 Juillet 2023</div>
+                        <div class="media-quote">
+                            J’ai été invité à participer au programme “Ketrika sy Kandra” sur Studio Sifaka, où j’ai
+                            présenté mes projets technologiques et partagés mes expériences en développement web, mobile
+                            et initiatives entrepreneuriales.
+                        </div>
+                        <audio controls class="media-audio">
+                            <source src="assets/img/2023-07-13 Fandaharana KETRIKA SY KANDRA  AUTOFORMATION.mp3"
+                                type="audio/mpeg">
+                            Votre navigateur ne supporte pas l'élément audio.
+                        </audio>
+                    </div>
+                </div>
+
+                <div class="media-item">
+                    <div class="media-logo">
+                        <img src="assets/img/akorlogo.jpg" alt="ICM">
+                    </div>
+                    <div class="media-content">
+                        <h3>AKOR</h3>
+                        <div class="media-date">26 octobre 2023</div>
+                        <div class="media-quote">
+
+                        </div>
+                        <div class="media-video">
+                            <video width="100%" controls height="315" src="assets/img/tantelyorionakor.mp4" frameborder="0"
+                                allowfullscreen></video>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="window-status-bar">
+            <div class="status-item"><i class="fas fa-rss"></i> Dernière mise à jour: Aujourd'hui 10:42</div>
+            <div class="status-item"><i class="fas fa-cloud"></i> Synchronisé</div>
+        </div>
+    </div>
+
+    <!-- Fenêtre Télécharger Code Source -->
+    <div class="window" id="download-window" data-window="download">
+        <div class="window-header">
+            <div class="window-icon"><i class="fas fa-download"></i></div>
+            <div class="window-title">Télécharger Code Source</div>
+            <div class="window-controls">
+                <button class="minimize">−</button>
+                <button class="maximize">□</button>
+                <button class="close">×</button>
+            </div>
+        </div>
+        <div class="window-content">
+            <h2>Télécharger le Code Source du Projet</h2>
+            <br>
+            <p>Choisissez l'une des options suivantes pour télécharger le code source de ce projet :</p>
+            <br>
+            <ul style="list-style: none;">
+                <li><strong><a href="assets/code_source.zip" download>Téléchargement direct</a></strong> – Télécharger
+                    directement le fichier zip.</li>
+                    <br>
+                <li><strong><a href="https://github.com/tantelyorion/Winfolio" target="_blank">Télécharger via
+                            GitHub</a></strong> – Accédez à GitHub pour récupérer le code source.</li>
+            </ul>
+        </div>
+        <div class="window-status-bar">
+            <div class="status-item"><i class="fas fa-code-branch"></i> Code Source Version 2.3.1</div>
+        </div>
+    </div>
+
+
+    <!-- Fenêtre Contact -->
+    <div class="window" id="contact-window" data-window="contact">
+        <div class="window-header">
+            <div class="window-icon"><i class="fas fa-envelope"></i></div>
+            <div class="window-title">Contact.exe</div>
+            <div class="window-controls">
+                <button class="minimize">−</button>
+                <button class="maximize">□</button>
+                <button class="close">×</button>
+            </div>
+        </div>
+        <div class="window-content">
+            <div class="contact-container">
+                <div class="contact-form">
+                    <form id="contact-form">
+                        <div class="form-group">
+                            <label for="name" class="form-label">Nom</label>
+                            <input type="text" id="name" name="name" class="form-input" placeholder="Votre nom"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="Votre email"
+                                required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject" class="form-label">Sujet</label>
+                            <input type="text" id="subject" name="subject" class="form-input"
+                                placeholder="Objet du message" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea id="message" name="message" class="form-textarea" placeholder="Votre message"
+                                required></textarea>
+                        </div>
+
+                        <!-- Honeypot anti-spam (invisible pour humains) -->
+                        <input type="text" id="website" name="website" style="position:absolute;left:-9999px;opacity:0;"
+                            tabindex="-1" autocomplete="off">
+
+                        <button type="submit" id="contact-submit" class="form-submit">Envoyer le message</button>
+                    </form>
+                </div>
+
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Adresse</h3>
+                            <p>Ampitatafika<br>Antananarivo (102), Madagascar</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email</h3>
+                            <p>tantelyorion.dev@proton.me<br>herindrainytantely@linuxmail.org</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Téléphone</h3>
+                            <p>+261 38 57 788 44</p>
+                        </div>
+                    </div>
+                    <div class="contact-social">
+                        <a href="github.com/tantelyorion"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/herindrainy-tantely-2a625023a"><i
+                                class="fab fa-linkedin"></i></a>
+                        <a href="https://x.com/tantelyorion9"><i class="fab fa-twitter"></i></a>
+                        <a href="https://tantelyorion-dev.medium.com"><i class="fab fa-medium"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="window-status-bar">
+            <div class="status-item"><i class="fas fa-paper-plane"></i> Prêt à envoyer</div>
+            <div class="status-item"><i class="fas fa-clock"></i> Réponse sous 24h</div>
+        </div>
+    </div>
+
+    <div class="window" id="terminal-window" data-window="terminal">
+        <div class="window-header">
+            <div class="window-icon"><i class="fas fa-terminal"></i></div>
+            <div class="window-title">Terminal.exe</div>
+            <div class="window-controls">
+                <button class="minimize">−</button><button class="maximize">□</button><button class="close">×</button>
+            </div>
+        </div>
+        <div class="window-content term-content">
+            <div class="term-screen" id="term-screen" aria-live="polite"></div>
+            <div class="term-input-line">
+                <span class="term-prompt">C:\Users\Tantely></span>
+                <input id="term-input" class="term-input" autocomplete="off" spellcheck="false" />
+            </div>
+        </div>
+        <div class="window-status-bar">
+            <div class="status-item"><i class="fas fa-circle"></i> Standard</div>
+            <div class="status-item"><i class="fas fa-clock"></i> Cmd Simulé</div>
+        </div>
+    </div>
+
+    <div class="window" id="snake-window" data-window="snake">
+        <div class="window-header">
+            <div class="window-icon"><i class="fas fa-gamepad"></i></div>
+            <div class="window-title">Snake.exe</div>
+            <div class="window-controls">
+                <button class="minimize">−</button><button class="maximize">□</button><button class="close">×</button>
+            </div>
+        </div>
+        <div class="window-tabs" style="padding:8px 12px">
+            <button class="snk-btn" id="snk-start">Démarrer</button>
+            <button class="snk-btn" id="snk-pause">Pause</button>
+            <span class="snk-score">Score: <strong id="snk-score">0</strong></span>
+        </div>
+        <div class="window-content" style="display:flex;justify-content:center;align-items:center">
+            <canvas id="snk-canvas" width="420" height="420"></canvas>
+        </div>
+        <div class="window-status-bar">
+            <div class="status-item"><i class="fas fa-keyboard"></i> Flèches: ← ↑ → ↓</div>
+            <div class="status-item"><i class="fas fa-bolt"></i> Vitesse progressive</div>
+        </div>
+    </div>
+
+    <div class="window" id="paint-window" data-window="paint">
+        <div class="window-header">
+            <div class="window-icon"><i class="fas fa-paint-brush"></i></div>
+            <div class="window-title">Paint.exe</div>
+            <div class="window-controls">
+                <button class="minimize">−</button><button class="maximize">□</button><button class="close">×</button>
+            </div>
+        </div>
+        <div class="paint-toolbar">
+            <input type="color" id="pt-color" value="#0078d7" title="Couleur">
+            <input type="range" id="pt-size" min="1" max="32" value="6" title="Taille du pinceau">
+            <button class="pt-btn" id="pt-erase"><i class="fas fa-eraser"></i> Gomme</button>
+            <button class="pt-btn" id="pt-clear"><i class="fas fa-trash"></i> Effacer</button>
+            <button class="pt-btn" id="pt-save"><i class="fas fa-download"></i> Télécharger</button>
+        </div>
+        <div class="window-content paint-wrap">
+            <canvas id="pt-canvas" width="900" height="540"></canvas>
+        </div>
+        <div class="window-status-bar">
+            <div class="status-item"><i class="fas fa-brush"></i> Pinceau</div>
+            <div class="status-item"><i class="fas fa-image"></i> PNG</div>
+        </div>
+    </div>
+
+    <div class="window" id="todo-window" data-window="todo">
+        <div class="window-header">
+            <div class="window-icon"><i class="fas fa-list-check"></i></div>
+            <div class="window-title">To‑Do.exe</div>
+            <div class="window-controls">
+                <button class="minimize">−</button><button class="maximize">□</button><button class="close">×</button>
+            </div>
+        </div>
+        <div class="todo-toolbar">
+            <input id="td-input" class="td-input" placeholder="Nouvelle tâche… (Entrée pour ajouter)">
+            <button class="td-btn" id="td-add"><i class="fas fa-plus"></i> Ajouter</button>
+            <div class="td-filters">
+                <button class="td-filter active" data-filter="all">Toutes</button>
+                <button class="td-filter" data-filter="active">Actives</button>
+                <button class="td-filter" data-filter="done">Terminées</button>
+                <button class="td-filter" id="td-clear-done">Nettoyer terminées</button>
+            </div>
+        </div>
+        <div class="window-content">
+            <ul id="td-list" class="td-list"></ul>
+        </div>
+        <div class="window-status-bar">
+            <div class="status-item"><i class="fas fa-database"></i> LocalStorage</div>
+            <div class="status-item"><i class="fas fa-check"></i> Double‑clic pour éditer</div>
+        </div>
+    </div>
+
+    <div class="window" id="mediaplayer-window" data-window="mediaplayer">
+        <div class="window-header">
+            <div class="window-icon"><i class="fas fa-photo-video"></i></div>
+            <div class="window-title" id="mp-title">Media.exe</div>
+            <div class="window-controls">
+                <button class="minimize">−</button><button class="maximize">□</button><button class="close">×</button>
+            </div>
+        </div>
+        <div class="mp-toolbar">
+            <button class="mp-btn" id="mp-prev" title="Précédent"><i class="fas fa-backward"></i></button>
+            <button class="mp-btn" id="mp-play" title="Lecture/Pause"><i class="fas fa-play"></i></button>
+            <button class="mp-btn" id="mp-next" title="Suivant"><i class="fas fa-forward"></i></button>
+            <input id="mp-seek" class="mp-seek" type="range" min="0" max="100" value="0">
+            <input id="mp-volume" class="mp-volume" type="range" min="0" max="1" step="0.01" value="1" title="Volume">
+            <select id="mp-mode" class="mp-mode" title="Mode">
+                <option value="auto">Auto</option>
+                <option value="audio">Audio</option>
+                <option value="video">Video</option>
+            </select>
+        </div>
+        <div class="window-content mp-content">
+            <video id="mp-video" class="mp-media" controls></video>
+            <audio id="mp-audio" class="mp-media" controls></audio>
+            <ul id="mp-playlist" class="mp-playlist"></ul>
+        </div>
+        <div class="window-status-bar">
+            <div class="status-item"><i class="fas fa-music"></i> & <i class="fas fa-film"></i> Playlist</div>
+            <div class="status-item"><i class="fas fa-info-circle"></i> Double‑clic pour lancer</div>
+        </div>
+    </div>
+
+
+    <!-- Fenêtre Bloc‑notes -->
+    <div class="window" id="notepad-window" data-window="notepad">
+        <div class="window-header">
+            <div class="window-icon"><i class="fas fa-note-sticky"></i></div>
+            <div class="window-title">Bloc‑notes.exe</div>
+            <div class="window-controls">
+                <button class="minimize">−</button>
+                <button class="maximize">□</button>
+                <button class="close">×</button>
+            </div>
+        </div>
+        <div class="window-tabs" style="gap:8px;padding:8px 12px">
+            <button class="np-btn" id="np-new"><i class="fas fa-file"></i> Nouveau</button>
+            <label class="np-btn" for="np-open"><i class="fas fa-folder-open"></i> Ouvrir</label>
+            <input id="np-open" type="file" accept=".txt,.md,.log,.json,.csv" style="display:none">
+            <button class="np-btn" id="np-save"><i class="fas fa-save"></i> Enregistrer</button>
+            <button class="np-btn" id="np-download"><i class="fas fa-download"></i> Télécharger</button>
+        </div>
+        <div class="window-content" style="padding:0">
+            <textarea id="np-area" spellcheck="false" placeholder="Tapez votre texte ici..."></textarea>
+        </div>
+        <div class="window-status-bar">
+            <div class="status-item"><i class="fas fa-hashtag"></i> <span id="np-stats">Lignes 1 | Mots 0 | Car.
+                    0</span></div>
+            <div class="status-item"><i class="fas fa-cloud"></i> <span id="np-state">Auto‑enregistrement</span></div>
+        </div>
+    </div>
+
+
+    <!-- Fenêtre Éducation -->
+    <div class="window" id="education-window" data-window="education">
+        <div class="window-header">
+            <div class="window-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="window-title">Éducation.exe</div>
+            <div class="window-controls">
+                <button class="minimize">−</button>
+                <button class="maximize">□</button>
+                <button class="close">×</button>
+            </div>
+        </div>
+        <div class="window-content">
+            <h2>Parcours Éducatif</h2>
+            <p>Voici les étapes de mon parcours éducatif et les diplômes obtenus au fil des années :</p>
+            <ul>
+                <li><strong>2022 – Aujourd’hui</strong> – Autodidacte en développement web et mobile</li>
+                <li><strong>2021</strong> – Études interrompues <em>filière Informatique</em> (CNTEMAD, Antananarivo)</li>
+                <li><strong>2020</strong> – Études interrompues <em>filière Sciences sociales</em> (Université de Fianarantsoa)</li>
+                <li><strong>2019</strong> – BACC <em>(Série littéraire – A1)</em>, Lycée privé Le Soleil Levant, Ilakaka</li>
+                <li><strong>2016</strong> – Diplôme de BEPC <em>(Brevet d’Études du Premier Cycle)</em>, Collège CEG Tsiebo Calvin, Betroka</li>
+                <li><strong>2012</strong> – Diplôme de CEPE <em>(École primaire publique, Mahasoa/Ihosy)</em></li>
+            </ul>
+
+            <div class="skill-category">
+                <h3><i class="fas fa-book-open"></i> Formations et Cours</h3>
+                <ul>
+                    <li><strong>Flutter et React.js</strong> - Cours en ligne</li>
+                    <li><strong>Informatique Bureautique</strong> - COPEC Fianarantsoa</li>
+                    <li><strong>Informatique Bureautique</strong> - CFPF Betroka</li>
+                </ul>
+            </div>
+        </div>
+        <div class="window-status-bar">
+            <div class="status-item"><i class="fas fa-certificate"></i> Diplômes et certifications</div>
+        </div>
+    </div>
+
+
+
+    <!-- Fenêtre Navigateur Web -->
+    <div class="window" id="browser-window" data-window="browser">
+        <div class="window-header">
+            <div class="window-icon"><i class="fas fa-globe"></i></div>
+            <div class="window-title" id="br-title">Web Browser.exe</div>
+            <div class="window-controls">
+                <button class="minimize">−</button>
+                <button class="maximize">□</button>
+                <button class="close">×</button>
+            </div>
+        </div>
+        <div class="br-toolbar">
+            <button class="br-btn" id="br-back" title="Précédent"><i class="fas fa-arrow-left"></i></button>
+            <button class="br-btn" id="br-forward" title="Suivant"><i class="fas fa-arrow-right"></i></button>
+            <button class="br-btn" id="br-reload" title="Recharger"><i class="fas fa-rotate-right"></i></button>
+            <input class="br-address" id="br-address" type="text" placeholder="Entrez une URL ou une recherche…">
+            <button class="br-btn" id="br-go" title="Aller"><i class="fas fa-arrow-up-right-from-square"></i></button>
+        </div>
+        <div class="window-content" style="padding:0">
+            <iframe id="br-view" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                referrerpolicy="no-referrer"></iframe>
+        </div>
+        <div class="window-status-bar">
+            <div class="status-item"><i class="fas fa-lock-open"></i> <span id="br-proto">http(s)</span></div>
+            <div class="status-item"><i class="fas fa-circle-notch"></i> <span id="br-status">Prêt</span></div>
+        </div>
+    </div>
+
+
+    <!-- Panneau Date/Heure (style Windows) -->
+    <div id="datetime-panel" aria-hidden="true">
+        <div class="dtp-header">
+            <div class="dtp-time" id="dtp-time">00:00</div>
+            <div class="dtp-date" id="dtp-date">mercredi 14 août 2025</div>
+        </div>
+
+        <div class="dtp-cal">
+            <div class="dtp-cal-top">
+                <button class="dtp-nav" id="dtp-prev" aria-label="Mois précédent">‹</button>
+                <div class="dtp-month" id="dtp-month">Août 2025</div>
+                <button class="dtp-nav" id="dtp-next" aria-label="Mois suivant">›</button>
+            </div>
+
+            <div class="dtp-grid dtp-dow">
+                <span>Lu</span><span>Ma</span><span>Me</span><span>Je</span><span>Ve</span><span>Sa</span><span>Di</span>
+            </div>
+
+            <div class="dtp-grid" id="dtp-days"></div>
+        </div>
+    </div>
+
+    <!-- Fenêtre Calculatrice -->
+    <div class="window" id="calculator-window" data-window="calculator">
+        <div class="window-header">
+            <div class="window-icon"><i class="fas fa-calculator"></i></div>
+            <div class="window-title">Calculatrice.exe</div>
+            <div class="window-controls">
+                <button class="minimize">−</button>
+                <button class="maximize">□</button>
+                <button class="close">×</button>
+            </div>
+        </div>
+
+        <div class="calc-toolbar">
+            <button class="calc-mem" data-mem="MC" title="Effacer mémoire">MC</button>
+            <button class="calc-mem" data-mem="MR" title="Rappeler mémoire">MR</button>
+            <button class="calc-mem" data-mem="M+" title="Ajouter à mémoire">M+</button>
+            <button class="calc-mem" data-mem="M-" title="Soustraire de mémoire">M-</button>
+            <button class="calc-mem" data-mem="MS" title="Enregistrer en mémoire">MS</button>
+        </div>
+
+        <div class="calc-display">
+            <div class="calc-history" id="calc-history"></div>
+            <div class="calc-value" id="calc-value">0</div>
+        </div>
+
+        <div class="calc-grid">
+            <button class="calc-btn op" data-op="percent">%</button>
+            <button class="calc-btn op" data-op="ce">CE</button>
+            <button class="calc-btn op" data-op="c">C</button>
+            <button class="calc-btn op" data-op="back">⌫</button>
+
+            <button class="calc-btn op" data-op="1/x">1/x</button>
+            <button class="calc-btn op" data-op="x2">x²</button>
+            <button class="calc-btn op" data-op="sqrt">√x</button>
+            <button class="calc-btn op" data-op="/">÷</button>
+
+            <button class="calc-btn" data-num="7">7</button>
+            <button class="calc-btn" data-num="8">8</button>
+            <button class="calc-btn" data-num="9">9</button>
+            <button class="calc-btn op" data-op="*">×</button>
+
+            <button class="calc-btn" data-num="4">4</button>
+            <button class="calc-btn" data-num="5">5</button>
+            <button class="calc-btn" data-num="6">6</button>
+            <button class="calc-btn op" data-op="-">−</button>
+
+            <button class="calc-btn" data-num="1">1</button>
+            <button class="calc-btn" data-num="2">2</button>
+            <button class="calc-btn" data-num="3">3</button>
+            <button class="calc-btn op" data-op="+">+</button>
+
+            <button class="calc-btn op" data-op="+/-">±</button>
+            <button class="calc-btn" data-num="0">0</button>
+            <button class="calc-btn" data-num=".">,</button>
+            <button class="calc-btn eq" data-op="=">=</button>
+        </div>
+
+        <div class="window-status-bar">
+            <div class="status-item"><i class="fas fa-calculator"></i> Standard</div>
+            <div class="status-item"><i class="fas fa-memory"></i> <span id="calc-mem-flag">M: vide</span></div>
+        </div>
+    </div>
+
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Variables globales
+            let activeWindow = null;
+            let offsetX, offsetY;
+            let zIndex = 100;
+
+            // Initialiser l'heure et la date
+            function updateDateTime() {
+                const now = new Date();
+                const timeElement = document.getElementById('time');
+                const dateElement = document.getElementById('date');
+
+                timeElement.textContent = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+                dateElement.textContent = now.toLocaleDateString('fr-FR');
+            }
+
+            setInterval(updateDateTime, 1000);
+            updateDateTime();
+
+            // Gestion des fenêtres
+            const windows = document.querySelectorAll('.window');
+            const desktopIcons = document.querySelectorAll('.desktop-icon');
+            const menuItems = document.querySelectorAll('.menu-item');
+            const taskbarIcons = document.querySelectorAll('.taskbar-icon');
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            // Ouvrir une fenêtre
+            function openWindow(windowId) {
+                windows.forEach(win => {
+                    if (win.dataset.window === windowId) {
+                        win.style.display = 'flex';
+                        win.classList.add('active');
+
+                        // Position aléatoire au premier affichage
+                        if (!win.dataset.positioned) {
+                            const maxX = window.innerWidth - win.offsetWidth;
+                            const maxY = window.innerHeight - win.offsetHeight - 48; // 48 = hauteur de la barre des tâches
+
+                            win.style.left = `${Math.floor(Math.random() * maxX * 0.5)}px`;
+                            win.style.top = `${Math.floor(Math.random() * maxY * 0.5)}px`;
+                            win.dataset.positioned = 'true';
+                        }
+
+                        // Mettre au premier plan
+                        bringToFront(win);
+
+                        // Mettre à jour l'icône de la barre des tâches
+                        updateTaskbarIcon(windowId, true);
+                    }
+                });
+            }
+
+            // Fermer une fenêtre
+            function closeWindow(windowElement) {
+                windowElement.classList.remove('active');
+                setTimeout(() => {
+                    windowElement.style.display = 'none';
+                }, 200); // Correspond à la durée de l'animation
+
+                // Mettre à jour l'icône de la barre des tâches
+                const windowId = windowElement.dataset.window;
+                updateTaskbarIcon(windowId, false);
+            }
+
+            // Mettre une fenêtre au premier plan
+            function bringToFront(windowElement) {
+                zIndex++;
+                windowElement.style.zIndex = zIndex;
+            }
+
+            // Mettre à jour l'icône de la barre des tâches
+            function updateTaskbarIcon(windowId, isActive) {
+                taskbarIcons.forEach(icon => {
+                    if (icon.dataset.window === windowId) {
+                        icon.classList.toggle('active', isActive);
+                    }
+                });
+            }
+
+            // Gestion des événements pour les icônes du bureau
+            desktopIcons.forEach(icon => {
+                icon.addEventListener('dblclick', function () {
+                    const windowId = this.dataset.window;
+                    openWindow(windowId);
+                });
+
+                // Animation au clic
+                icon.addEventListener('mousedown', function () {
+                    this.style.transform = 'scale(0.95)';
+                });
+
+                icon.addEventListener('mouseup', function () {
+                    this.style.transform = '';
+                });
+
+                icon.addEventListener('mouseleave', function () {
+                    this.style.transform = '';
+                });
+            });
+
+            // Gestion des événements pour les éléments du menu
+            menuItems.forEach(item => {
+                item.addEventListener('click', function () {
+                    if (this.id === 'shutdown') {
+                        // Effet fondu puis redirection vers la page d'arrêt
+                        document.body.style.transition = 'opacity .5s ease';
+                        document.body.style.opacity = '0';
+                        setTimeout(() => {
+                            window.location.href = 'shutdown.html'; // <- nouvelle page
+                        }, 500);
+                        return;
+                    }
+
+                    const windowId = this.dataset.window;
+                    openWindow(windowId);
+                });
+            });
+
+
+            // Gestion des icônes de la barre des tâches
+            taskbarIcons.forEach(icon => {
+                icon.addEventListener('click', function () {
+                    const windowId = this.dataset.window;
+                    const window = document.querySelector(`.window[data-window="${windowId}"]`);
+
+                    if (window.classList.contains('active')) {
+                        closeWindow(window);
+                    } else {
+                        openWindow(windowId);
+                    }
+                });
+            });
+
+            // Gestion des onglets
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    const tabId = this.dataset.tab;
+
+                    // Désactiver tous les onglets
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    tabContents.forEach(content => content.classList.remove('active'));
+
+                    // Activer l'onglet sélectionné
+                    this.classList.add('active');
+                    document.querySelector(`.tab-content[data-tab="${tabId}"]`).classList.add('active');
+                });
+            });
+
+            // Gestion des fenêtres
+            windows.forEach(window => {
+                const header = window.querySelector('.window-header');
+                const closeBtn = window.querySelector('.close');
+                const minimizeBtn = window.querySelector('.minimize');
+                const maximizeBtn = window.querySelector('.maximize');
+
+                // Déplacement de la fenêtre
+                header.addEventListener('mousedown', function (e) {
+                    activeWindow = window;
+                    bringToFront(activeWindow);
+
+                    const rect = window.getBoundingClientRect();
+                    offsetX = e.clientX - rect.left;
+                    offsetY = e.clientY - rect.top;
+
+                    document.addEventListener('mousemove', moveWindow);
+                    document.addEventListener('mouseup', stopMoveWindow);
+                });
+
+                // Bouton fermer
+                if (closeBtn) {
+                    closeBtn.addEventListener('click', function () {
+                        closeWindow(window);
+                    });
+                }
+
+                // Bouton minimiser
+                if (minimizeBtn) {
+                    minimizeBtn.addEventListener('click', function () {
+                        window.classList.remove('active');
+                        setTimeout(() => {
+                            window.style.display = 'none';
+                        }, 200);
+
+                        // Mettre à jour l'icône de la barre des tâches
+                        const windowId = window.dataset.window;
+                        updateTaskbarIcon(windowId, false);
+                    });
+                }
+
+                // Bouton maximiser
+                if (maximizeBtn) {
+                    maximizeBtn.addEventListener('click', function () {
+                        if (window.classList.contains('maximized')) {
+                            window.classList.remove('maximized');
+                            window.style.width = window.dataset.prevWidth || '800px';
+                            window.style.height = window.dataset.prevHeight || '500px';
+                            window.style.left = window.dataset.prevLeft;
+                            window.style.top = window.dataset.prevTop;
+                            maximizeBtn.textContent = '□';
+                        } else {
+                            window.classList.add('maximized');
+                            window.dataset.prevWidth = window.style.width;
+                            window.dataset.prevHeight = window.style.height;
+                            window.dataset.prevLeft = window.style.left;
+                            window.dataset.prevTop = window.style.top;
+
+                            window.style.width = 'calc(100% - 20px)';
+                            window.style.height = 'calc(100% - 68px)';
+                            window.style.left = '10px';
+                            window.style.top = '10px';
+                            maximizeBtn.textContent = '❐';
+                        }
+                    });
+                }
+
+                // Mettre au premier plan au clic
+                window.addEventListener('mousedown', function () {
+                    bringToFront(this);
+                });
+            });
+
+            // Fonctions pour déplacer la fenêtre
+            function moveWindow(e) {
+                if (!activeWindow || activeWindow.classList.contains('maximized')) return;
+
+                const maxX = window.innerWidth - activeWindow.offsetWidth;
+                const maxY = window.innerHeight - activeWindow.offsetHeight - 48; // 48 = hauteur de la barre des tâches
+
+                let newX = e.clientX - offsetX;
+                let newY = e.clientY - offsetY;
+
+                // Limiter aux bords de l'écran
+                newX = Math.max(0, Math.min(newX, maxX));
+                newY = Math.max(0, Math.min(newY, maxY));
+
+                activeWindow.style.left = `${newX}px`;
+                activeWindow.style.top = `${newY}px`;
+            }
+
+            function stopMoveWindow() {
+                document.removeEventListener('mousemove', moveWindow);
+                document.removeEventListener('mouseup', stopMoveWindow);
+                activeWindow = null;
+            }
+
+            // Menu Démarrer
+            const startButton = document.querySelector('.start-button');
+            const startMenu = document.querySelector('.start-menu-content');
+
+            startButton.addEventListener('click', function (e) {
+                e.stopPropagation();
+                startMenu.style.display = startMenu.style.display === 'block' ? 'none' : 'block';
+                document.querySelector('.start-menu').classList.toggle('active');
+            });
+
+            // Fermer le menu quand on clique ailleurs
+            document.addEventListener('click', function () {
+                startMenu.style.display = 'none';
+                document.querySelector('.start-menu').classList.remove('active');
+            });
+
+            // Empêcher la fermeture quand on clique dans le menu
+            startMenu.addEventListener('click', function (e) {
+                e.stopPropagation();
+            });
+
+            // Animer les barres de compétences
+            function animateSkillBars() {
+                const skillLevels = document.querySelectorAll('.skill-level');
+                skillLevels.forEach(level => {
+                    const width = level.style.width;
+                    level.style.width = '0';
+                    setTimeout(() => {
+                        level.style.width = width;
+                    }, 100);
+                });
+            }
+
+            // Observer l'ouverture de la fenêtre des compétences
+            const skillsWindow = document.getElementById('skills-window');
+            const observer = new MutationObserver(function (mutations) {
+                mutations.forEach(function (mutation) {
+                    if (mutation.attributeName === 'class' && skillsWindow.classList.contains('active')) {
+                        animateSkillBars();
+                    }
+                });
+            });
+
+            observer.observe(skillsWindow, { attributes: true });
+
+            // Observer l'ouverture de la fenêtre média pour déclencher les animations
+            const mediaWindow = document.getElementById('media-window');
+            const mediaObserver = new MutationObserver(function (mutations) {
+                mutations.forEach(function (mutation) {
+                    if (mutation.attributeName === 'class' && mediaWindow.classList.contains('active')) {
+                        // Réinitialiser les animations pour qu'elles se rejouent à chaque ouverture
+                        const mediaItems = document.querySelectorAll('.media-item');
+                        mediaItems.forEach((item, index) => {
+                            item.style.opacity = '0';
+                            item.style.animation = 'none';
+                            setTimeout(() => {
+                                item.style.animation = `fadeInMedia 0.5s ease-out ${index * 0.2 + 0.1}s forwards`;
+                            }, 10);
+                        });
+                    }
+                });
+            });
+
+            mediaObserver.observe(mediaWindow, { attributes: true });
+
+            // Ouvrir la fenêtre "À propos" par défaut
+            setTimeout(() => {
+                openWindow('about');
+            }, 500);
+
+            // Gestion du formulaire de contact (envoi via fetch -> PHP)
+            const contactForm = document.getElementById('contact-form');
+            if (contactForm) {
+                const submitBtn = document.getElementById('contact-submit');
+
+                contactForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+
+                    // Honeypot anti-spam : si rempli, on ne fait rien.
+                    if (contactForm.website && contactForm.website.value.trim() !== '') return;
+
+                    // Récupérer les champs
+                    const name = contactForm.name.value.trim();
+                    const email = contactForm.email.value.trim();
+                    const subject = contactForm.subject.value.trim();
+                    const message = contactForm.message.value.trim();
+
+                    // Validation rapide côté client
+                    if (!name || !email || !subject || !message) {
+                        alert("Merci de remplir tous les champs.");
+                        return;
+                    }
+                    // Email basique
+                    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+                    if (!emailOk) {
+                        alert("Adresse email invalide.");
+                        return;
+                    }
+
+                    // UI: désactiver le bouton pendant l'envoi
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = "Envoi en cours…";
+
+                    try {
+                        const res = await fetch('send_mail.php', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ name, email, subject, message })
+                        });
+
+                        const data = await res.json().catch(() => ({}));
+
+                        if (res.ok && data.success) {
+                            alert("Message envoyé ! Je vous répondrai dès que possible.");
+                            contactForm.reset();
+                        } else {
+                            console.error('Erreur d’envoi:', data);
+                            alert("Désolé, l’envoi a échoué. Réessayez plus tard.");
+                        }
+                    } catch (err) {
+                        console.error(err);
+                        alert("Erreur réseau pendant l’envoi.");
+                    } finally {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = "Envoyer le message";
+                    }
+                });
+            }
+
+        });
+    </script>
+    <script>
+        // === Panneau Date/Heure : calendrier grille ===
+        const trayTimeEl = document.querySelector('.tray-time');
+        const panelEl = document.getElementById('datetime-panel');
+        const dtTimeEl = document.getElementById('dtp-time');
+        const dtDateEl = document.getElementById('dtp-date');
+        const dtMonthEl = document.getElementById('dtp-month');
+        const dtDaysEl = document.getElementById('dtp-days');
+        const prevBtn = document.getElementById('dtp-prev');
+        const nextBtn = document.getElementById('dtp-next');
+
+        let currentMonth = new Date();   // mois affiché
+        let selectedDate = new Date();   // date sélectionnée (par défaut aujourd'hui)
+
+        // utilitaires
+        const fmtMonth = (d) => d.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' });
+        const isSameDay = (a, b) => a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+
+        // lundi = 1, dimanche = 0 -> on force un calendrier commençant LUNDI
+        function getMondayIndex(dayIndex) {
+            // JS: 0=Dim...6=Sam. On veut 0=Lun...6=Dim
+            return (dayIndex + 6) % 7;
+        }
+
+        function startOfMonth(d) {
+            return new Date(d.getFullYear(), d.getMonth(), 1);
+        }
+        function endOfMonth(d) {
+            return new Date(d.getFullYear(), d.getMonth() + 1, 0);
+        }
+
+        function renderClock() {
+            const now = new Date();
+            dtTimeEl.textContent = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+            dtDateEl.textContent = now.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+        }
+        setInterval(renderClock, 1000);
+        renderClock();
+
+        function renderCalendar() {
+            const monthStart = startOfMonth(currentMonth);
+            const monthEnd = endOfMonth(currentMonth);
+
+            // index du lundi pour le 1er du mois
+            const firstDay = getMondayIndex(monthStart.getDay());
+            const daysInMonth = monthEnd.getDate();
+
+            // On veut 42 cellules (6 semaines) -> Windows-style
+            dtMonthEl.textContent = fmtMonth(currentMonth).replace(/^\w/, c => c.toUpperCase());
+            dtDaysEl.innerHTML = '';
+
+            // jours du mois précédent à afficher
+            const prevMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 0);
+            const prevDaysCount = prevMonth.getDate();
+
+            // Ajout des cases
+            for (let i = 0; i < 42; i++) {
+                const cell = document.createElement('button');
+                cell.type = 'button';
+                cell.className = 'dtp-day';
+
+                let displayDate;
+                let isOther = false;
+
+                if (i < firstDay) {
+                    // jours du mois précédent
+                    const dayNum = prevDaysCount - (firstDay - 1) + i;
+                    displayDate = new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, dayNum);
+                    isOther = true;
+                } else if (i >= firstDay + daysInMonth) {
+                    // jours du mois suivant
+                    const dayNum = i - (firstDay + daysInMonth) + 1;
+                    displayDate = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, dayNum);
+                    isOther = true;
+                } else {
+                    // jours du mois courant
+                    const dayNum = i - firstDay + 1;
+                    displayDate = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), dayNum);
+                }
+
+                cell.textContent = displayDate.getDate();
+                cell.setAttribute('data-iso', displayDate.toISOString());
+
+                if (isOther) cell.classList.add('dtp-other-month');
+
+                const today = new Date();
+                if (isSameDay(displayDate, today)) cell.classList.add('dtp-today');
+                if (isSameDay(displayDate, selectedDate)) cell.classList.add('dtp-selected');
+
+                cell.addEventListener('click', (e) => {
+                    selectedDate = displayDate;
+                    // si clic sur jour « autre mois », on navigue automatiquement
+                    if (isOther) currentMonth = new Date(displayDate.getFullYear(), displayDate.getMonth(), 1);
+                    renderCalendar();
+                });
+
+                dtDaysEl.appendChild(cell);
+            }
+        }
+
+        prevBtn.addEventListener('click', () => {
+            currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1);
+            renderCalendar();
+        });
+        nextBtn.addEventListener('click', () => {
+            currentMonth = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1);
+            renderCalendar();
+        });
+
+        // Ouverture/fermeture panneau
+        function toggleDateTimePanel(show) {
+            const wantShow = (typeof show === 'boolean') ? show : (panelEl.style.display !== 'block');
+            panelEl.style.display = wantShow ? 'block' : 'none';
+            panelEl.setAttribute('aria-hidden', wantShow ? 'false' : 'true');
+            if (wantShow) {
+                currentMonth = new Date(selectedDate.getFullYear(), selectedDate.getMonth(), 1);
+                renderClock();
+                renderCalendar();
+            }
+        }
+
+        trayTimeEl.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleDateTimePanel(); // toggle
+        });
+
+        // fermer au clic extérieur / Échap
+        document.addEventListener('click', () => toggleDateTimePanel(false));
+        panelEl.addEventListener('click', (e) => e.stopPropagation());
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') toggleDateTimePanel(false);
+        });
+
+        // Optionnel : ouvrir au double-clic pour tester rapidement
+        // trayTimeEl.addEventListener('dblclick', () => toggleDateTimePanel(true));
+
+    </script>
+
+    <script>
+        /* ===========================
+   BLOC‑NOTES
+=========================== */
+        (() => {
+            const TA = document.getElementById('np-area');
+            const STATS = document.getElementById('np-stats');
+            const STATE = document.getElementById('np-state');
+            const BTN_NEW = document.getElementById('np-new');
+            const BTN_SAVE = document.getElementById('np-save');
+            const BTN_DL = document.getElementById('np-download');
+            const IN_OPEN = document.getElementById('np-open');
+            const LS_KEY = 'notepad_content_v1';
+
+            // Charger contenu localStorage
+            TA.value = localStorage.getItem(LS_KEY) || '';
+
+            function updateStats() {
+                const text = TA.value;
+                const lines = text.length ? text.split(/\r?\n/).length : 1;
+                const words = (text.match(/\S+/g) || []).length;
+                const chars = text.length;
+                STATS.textContent = `Lignes ${lines} | Mots ${words} | Car. ${chars}`;
+            }
+            updateStats();
+
+            // Autosave (debounce)
+            let t;
+            TA.addEventListener('input', () => {
+                updateStats();
+                STATE.textContent = 'Modification…';
+                clearTimeout(t);
+                t = setTimeout(() => {
+                    localStorage.setItem(LS_KEY, TA.value);
+                    STATE.textContent = 'Auto‑enregistré';
+                }, 500);
+            });
+
+            BTN_NEW.addEventListener('click', () => {
+                if (TA.value && !confirm('Effacer le contenu actuel ?')) return;
+                TA.value = '';
+                localStorage.removeItem(LS_KEY);
+                updateStats();
+                STATE.textContent = 'Nouveau document';
+            });
+
+            BTN_SAVE.addEventListener('click', () => {
+                localStorage.setItem(LS_KEY, TA.value);
+                STATE.textContent = 'Enregistré localement';
+            });
+
+            BTN_DL.addEventListener('click', () => {
+                const blob = new Blob([TA.value], { type: 'text/plain;charset=utf-8' });
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'note.txt';
+                a.click();
+                URL.revokeObjectURL(a.href);
+                STATE.textContent = 'Téléchargé';
+            });
+
+            IN_OPEN.addEventListener('change', async (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                const txt = await file.text();
+                TA.value = txt;
+                localStorage.setItem(LS_KEY, TA.value);
+                updateStats();
+                STATE.textContent = `Ouvert: ${file.name}`;
+                IN_OPEN.value = '';
+            });
+
+            // Raccourcis clavier: Ctrl+S / Ctrl+N
+            document.addEventListener('keydown', (ev) => {
+                const win = document.getElementById('notepad-window');
+                if (!win.classList.contains('active')) return; // actif seulement si la fenêtre est ouverte
+                if (ev.ctrlKey && ev.key.toLowerCase() === 's') {
+                    ev.preventDefault();
+                    BTN_SAVE.click();
+                }
+                if (ev.ctrlKey && ev.key.toLowerCase() === 'n') {
+                    ev.preventDefault();
+                    BTN_NEW.click();
+                }
+            });
+        })();
+
+        /* ===========================
+           NAVIGATEUR WEB
+        =========================== */
+        (() => {
+            const IFRAME = document.getElementById('br-view');
+            const ADR = document.getElementById('br-address');
+            const GO = document.getElementById('br-go');
+            const BACK = document.getElementById('br-back');
+            const FWD = document.getElementById('br-forward');
+            const RELOAD = document.getElementById('br-reload');
+            const TITLE = document.getElementById('br-title');
+            const PROTO = document.getElementById('br-proto');
+            const STATUS = document.getElementById('br-status');
+
+            const history = [];
+            let index = -1;
+            const HOME = 'https://duckduckgo.com/'; // page d’accueil par défaut
+
+            function normalizeUrl(input) {
+                const trimmed = input.trim();
+                if (!trimmed) return '';
+                // Si c'est une URL
+                if (/^https?:\/\//i.test(trimmed)) return trimmed;
+                if (/^[\w.-]+\.[a-z]{2,}(\/.*)?$/i.test(trimmed)) return 'https://' + trimmed;
+                // Sinon, recherche
+                const q = encodeURIComponent(trimmed);
+                return `https://duckduckgo.com/?q=${q}`;
+            }
+
+            function setButtons() {
+                BACK.disabled = index <= 0;
+                FWD.disabled = index >= history.length - 1;
+            }
+
+            function load(url, push = true) {
+                if (!url) return;
+                STATUS.textContent = 'Chargement…';
+                IFRAME.src = url;
+                ADR.value = url;
+                PROTO.textContent = url.startsWith('https://') ? 'https' : 'http(s)';
+
+                if (push) {
+                    history.splice(index + 1);
+                    history.push(url);
+                    index = history.length - 1;
+                }
+                setButtons();
+            }
+
+            // Mises à jour titre & état quand l’iframe change
+            IFRAME.addEventListener('load', () => {
+                STATUS.textContent = 'Terminé';
+                // On ne peut pas lire le titre cross-origin, on affiche l’hôte
+                try {
+                    const u = new URL(IFRAME.src);
+                    TITLE.textContent = `Navigateur.exe — ${u.host}`;
+                } catch (e) {
+                    TITLE.textContent = 'Navigateur.exe';
+                }
+            });
+
+            GO.addEventListener('click', () => {
+                load(normalizeUrl(ADR.value));
+            });
+            ADR.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') load(normalizeUrl(ADR.value));
+            });
+
+            BACK.addEventListener('click', () => {
+                if (index > 0) {
+                    index--;
+                    load(history[index], /*push*/false);
+                }
+            });
+            FWD.addEventListener('click', () => {
+                if (index < history.length - 1) {
+                    index++;
+                    load(history[index], /*push*/false);
+                }
+            });
+
+            RELOAD.addEventListener('click', () => {
+                if (index >= 0) load(history[index], /*push*/false);
+            });
+
+            // Focus barre d'adresse (Ctrl+L)
+            document.addEventListener('keydown', (e) => {
+                const win = document.getElementById('browser-window');
+                if (!win.classList.contains('active')) return;
+                if (e.ctrlKey && e.key.toLowerCase() === 'l') {
+                    e.preventDefault();
+                    ADR.focus();
+                    ADR.select();
+                }
+            });
+
+            // Charger HOME dès ouverture de la fenêtre navigateur
+            const browserWin = document.getElementById('browser-window');
+            const brObs = new MutationObserver(() => {
+                if (browserWin.classList.contains('active') && history.length === 0) {
+                    load(HOME);
+                }
+            });
+            brObs.observe(browserWin, { attributes: true, attributeFilter: ['class'] });
+        })();
+
+
+    </script>
+
+    <script>
+        /* ===========================
+   CALCULATRICE (Standard)
+=========================== */
+        (() => {
+            const win = document.getElementById('calculator-window');
+            const display = document.getElementById('calc-value');
+            const tape = document.getElementById('calc-history');
+            const memFlag = document.getElementById('calc-mem-flag');
+
+            let current = '0';
+            let expr = '';       // expression affichée dans l’historique
+            let lastOp = null;   // dernière opération appuyée
+            let justEvaluated = false;
+            let memory = null;
+
+            const btnNums = win.querySelectorAll('.calc-btn[data-num]');
+            const btnOps = win.querySelectorAll('.calc-btn.op, .calc-btn.eq');
+            const btnMems = win.querySelectorAll('.calc-mem');
+
+            const MAX_LEN = 18;
+
+            function format(nStr) {
+                // remplace '.' par ',' pour style FR et limite la longueur
+                const s = ('' + nStr).replace('.', ',');
+                return s.length > 20 ? s.slice(0, 20) : s;
+            }
+
+            function updateDisplay() {
+                display.textContent = format(current);
+                tape.textContent = expr || '';
+                memFlag.textContent = memory != null ? 'M: défini' : 'M: vide';
+            }
+
+            function inputDigit(d) {
+                if (justEvaluated) { current = '0'; justEvaluated = false; }
+                if (d === '.') d = ','; // cohérence visuelle
+                if (d === ',' && current.includes(',')) return;
+                if (current === '0' && d !== ',') current = d;
+                else current = (current + d).slice(0, MAX_LEN);
+                updateDisplay();
+            }
+
+            function toNumber(s) {
+                // convertit "1,23" -> 1.23
+                return parseFloat(('' + s).replace(',', '.')) || 0;
+            }
+
+            function clearAll() {
+                current = '0'; expr = ''; lastOp = null; justEvaluated = false;
+                updateDisplay();
+            }
+            function clearEntry() {
+                current = '0'; updateDisplay();
+            }
+            function backspace() {
+                if (justEvaluated) return;
+                if (current.length <= 1 || (current.length === 2 && current.startsWith('-'))) current = '0';
+                else current = current.slice(0, -1);
+                updateDisplay();
+            }
+
+            function unary(op) {
+                let v = toNumber(current);
+                if (op === '+/-') v = -v;
+                if (op === 'sqrt') v = v < 0 ? NaN : Math.sqrt(v);
+                if (op === 'x2') v = v * v;
+                if (op === '1/x') v = v === 0 ? NaN : 1 / v;
+                if (op === 'percent') v = v / 100; // comportement simple (x -> x%)
+                current = (isFinite(v) ? ('' + v) : 'Erreur');
+                justEvaluated = false;
+                updateDisplay();
+            }
+
+            function pushBinary(op) {
+                // si on vient d’évaluer, on repart de current
+                if (expr && !lastOp && !justEvaluated) {
+                    // rien
+                }
+                // ajoutes le nombre courant et l’opérateur à l’expression
+                if (!expr || /[+\-*/]$/.test(expr)) {
+                    expr = (expr || '') + normalize(current) + op;
+                } else if (lastOp) {
+                    expr += normalize(current) + op;
+                } else {
+                    expr = normalize(current) + op;
+                }
+                lastOp = op;
+                justEvaluated = false;
+                current = '0';
+                updateDisplay();
+            }
+
+            function normalize(s) {
+                // "12,3" -> "12.3"
+                return ('' + s).replace(',', '.');
+            }
+
+            function safeEval(s) {
+                // autorise seulement chiffres . + - * / espaces
+                const clean = s.replace(/[^0-9.+\-*/() ]/g, '');
+                try {
+                    // eslint-disable-next-line no-new-func
+                    const val = Function(`"use strict"; return (${clean});`)();
+                    return (typeof val === 'number' && isFinite(val)) ? val : NaN;
+                } catch {
+                    return NaN;
+                }
+            }
+
+            function equals() {
+                // complète l’expression : expr + current
+                let e = expr ? (expr + normalize(current)) : normalize(current);
+                // remplace × ÷ s’il en reste (sécurité si jamais)
+                e = e.replace(/×/g, '*').replace(/÷/g, '/');
+                const v = safeEval(e);
+                if (isNaN(v)) {
+                    current = 'Erreur';
+                } else {
+                    current = '' + v;
+                }
+                expr = ''; lastOp = null; justEvaluated = true;
+                updateDisplay();
+            }
+
+            // Clicks
+            btnNums.forEach(b => b.addEventListener('click', () => inputDigit(b.dataset.num)));
+            btnOps.forEach(b => b.addEventListener('click', () => {
+                const op = b.dataset.op;
+                if (op === 'c') return clearAll();
+                if (op === 'ce') return clearEntry();
+                if (op === 'back') return backspace();
+                if (op === '=') return equals();
+                if (['+', '-', '*', '/'].includes(op)) return pushBinary(op);
+                if (['+/-', 'sqrt', 'x2', '1/x', 'percent'].includes(op)) return unary(op);
+            }));
+
+            // Mémoire
+            btnMems.forEach(b => b.addEventListener('click', () => {
+                const m = b.dataset.mem;
+                const val = toNumber(current);
+                if (m === 'MC') memory = null;
+                if (m === 'MR' && memory != null) { current = '' + memory; justEvaluated = false; }
+                if (m === 'M+') memory = (memory ?? 0) + val;
+                if (m === 'M-') memory = (memory ?? 0) - val;
+                if (m === 'MS') memory = val;
+                updateDisplay();
+            }));
+
+            // Clavier
+            document.addEventListener('keydown', (e) => {
+                if (!win.classList.contains('active')) return; // actif seulement fenêtre ouverte
+                const k = e.key;
+                if (/\d/.test(k)) return inputDigit(k);
+                if (k === ',' || k === '.') return inputDigit('.');
+                if (k === 'Backspace') return backspace();
+                if (k === 'Escape') return clearEntry();
+                if (k === 'Delete') return clearAll();
+                if (k === 'Enter' || k === '=') return equals();
+                if (['+', '-', '*', '/'].includes(k)) return pushBinary(k);
+                if (k === '%') return unary('percent');
+            });
+
+            // Initial
+            updateDisplay();
+        })();
+
+
+
+    </script>
+
+    <script>
+        /* ===== Terminal ===== */
+        (() => {
+            const out = document.getElementById('term-screen');
+            const inp = document.getElementById('term-input');
+            const PROMPT = 'C:\\Users\\Tantely>';
+            const helpText = [
+                'Commandes disponibles:',
+                '  help                  Affiche cette aide',
+                '  clear                 Efface l’écran',
+                '  echo <texte>          Affiche le texte',
+                '  date                  Affiche la date',
+                '  time                  Affiche l’heure',
+                '  ls                    Liste des apps',
+                '  open <app>            Ouvre une app (about, skills, projects, media, contact, notepad, browser, calculator, terminal, snake, paint, todo, mediaplayer)',
+            ].join('\n');
+
+            function print(line = '') {
+                const div = document.createElement('div');
+                div.className = 'term-line';
+                div.textContent = line;
+                out.appendChild(div);
+                out.scrollTop = out.scrollHeight;
+            }
+
+            function exec(cmd) {
+                const [base, ...args] = cmd.trim().split(/\s+/);
+                const arg = args.join(' ');
+                switch ((base || '').toLowerCase()) {
+                    case 'help': print(helpText); break;
+                    case 'clear': out.innerHTML = ''; break;
+                    case 'echo': print(arg); break;
+                    case 'date': print(new Date().toLocaleDateString('fr-FR')); break;
+                    case 'time': print(new Date().toLocaleTimeString('fr-FR')); break;
+                    case 'ls':
+                        print('Apps: about, skills, experience, projects, media, contact, notepad, browser, calculator, terminal, snake, paint, todo, mediaplayer');
+                        break;
+                    case 'open':
+                        if (!arg) { print('Usage: open <app>'); break; }
+                        const map = { about: 'about', skills: 'skills', experience: 'experience', projects: 'projects', media: 'media', contact: 'contact', notepad: 'notepad', browser: 'browser', calculator: 'calculator', terminal: 'terminal', snake: 'snake', paint: 'paint', todo: 'todo', mediaplayer: 'mediaplayer' };
+                        const id = map[arg.toLowerCase()];
+                        if (id) { print('Ouverture: ' + arg); openWindow(id); }
+                        else { print('App inconnue: ' + arg); }
+                        break;
+                    default:
+                        if (base) print(`'${base}' n’est pas reconnu en tant que commande interne ou externe.`);
+                }
+            }
+
+            inp.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    const cmd = inp.value;
+                    print(PROMPT + ' ' + cmd);
+                    exec(cmd);
+                    inp.value = '';
+                }
+            });
+
+            // Message d’accueil
+            print('Terminal simulé. Tapez "help" pour la liste des commandes.');
+        })();
+
+
+
+        /* ===== Snake ===== */
+        (() => {
+            const canvas = document.getElementById('snk-canvas');
+            const ctx = canvas.getContext('2d');
+            const startBtn = document.getElementById('snk-start');
+            const pauseBtn = document.getElementById('snk-pause');
+            const scoreEl = document.getElementById('snk-score');
+
+            const size = 20; // pixels par cellule
+            const cells = canvas.width / size; // suppose carré
+            let snake, dir, food, speed, playing, score, loop;
+
+            function reset() {
+                snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
+                dir = { x: 1, y: 0 };
+                placeFood();
+                speed = 140; // ms
+                score = 0;
+                updateScore();
+            }
+
+            function updateScore() { scoreEl.textContent = score; }
+
+            function placeFood() {
+                food = {
+                    x: Math.floor(Math.random() * cells),
+                    y: Math.floor(Math.random() * cells)
+                };
+                // éviter sur le serpent
+                if (snake.some(s => s.x === food.x && s.y === food.y)) placeFood();
+            }
+
+            function draw() {
+                ctx.fillStyle = '#101010'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+                // food
+                ctx.fillStyle = '#e74c3c';
+                ctx.fillRect(food.x * size, food.y * size, size, size);
+                // snake
+                ctx.fillStyle = '#2ecc71';
+                snake.forEach((s, i) => {
+                    ctx.fillRect(s.x * size, s.y * size, size - 1, size - 1);
+                });
+            }
+
+            function step() {
+                const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+                // wrap optionnel : sinon collision mur
+                if (head.x < 0 || head.y < 0 || head.x >= cells || head.y >= cells) return gameOver();
+                if (snake.some(s => s.x === head.x && s.y === head.y)) return gameOver();
+                snake.unshift(head);
+                if (head.x === food.x && head.y === food.y) {
+                    score += 10; updateScore();
+                    placeFood();
+                    speed = Math.max(60, speed - 4); // plus rapide
+                    run(); // relance pour appliquer nouvelle vitesse
+                } else {
+                    snake.pop();
+                }
+                draw();
+            }
+
+            function run() {
+                clearInterval(loop);
+                loop = setInterval(step, speed);
+            }
+
+            function gameOver() {
+                clearInterval(loop);
+                playing = false;
+                ctx.fillStyle = 'rgba(0,0,0,0.6)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = '#fff';
+                ctx.font = 'bold 24px Segoe UI';
+                ctx.fillText('GAME OVER', canvas.width / 2 - 70, canvas.height / 2);
+            }
+
+            function start() {
+                reset();
+                draw();
+                playing = true;
+                run();
+            }
+
+            function pause() {
+                if (!playing) return;
+                clearInterval(loop);
+                playing = false;
+            }
+
+            document.addEventListener('keydown', (e) => {
+                const win = document.getElementById('snake-window');
+                if (!win.classList.contains('active')) return;
+                if (e.key === 'ArrowLeft' && dir.x !== 1) dir = { x: -1, y: 0 };
+                if (e.key === 'ArrowRight' && dir.x !== -1) dir = { x: 1, y: 0 };
+                if (e.key === 'ArrowUp' && dir.y !== 1) dir = { x: 0, y: -1 };
+                if (e.key === 'ArrowDown' && dir.y !== -1) dir = { x: 0, y: 1 };
+            });
+
+            startBtn.addEventListener('click', start);
+            pauseBtn.addEventListener('click', pause);
+        })();
+
+
+        /* ===== Paint ===== */
+        (() => {
+            const canvas = document.getElementById('pt-canvas');
+            const ctx = canvas.getContext('2d');
+            const color = document.getElementById('pt-color');
+            const size = document.getElementById('pt-size');
+            const btnErase = document.getElementById('pt-erase');
+            const btnClear = document.getElementById('pt-clear');
+            const btnSave = document.getElementById('pt-save');
+
+            let drawing = false;
+            let erasing = false;
+            let last = null;
+
+            function posFromEvent(e) {
+                const rect = canvas.getBoundingClientRect();
+                const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
+                const y = (e.touches ? e.touches[0].clientY : e.clientY) - rect.top;
+                return { x, y };
+            }
+
+            function start(e) {
+                drawing = true;
+                last = posFromEvent(e);
+            }
+            function move(e) {
+                if (!drawing) return;
+                const p = posFromEvent(e);
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                ctx.lineWidth = parseInt(size.value, 10);
+                if (erasing) {
+                    ctx.globalCompositeOperation = 'destination-out';
+                    ctx.strokeStyle = 'rgba(0,0,0,1)';
+                } else {
+                    ctx.globalCompositeOperation = 'source-over';
+                    ctx.strokeStyle = color.value;
+                }
+                ctx.beginPath();
+                ctx.moveTo(last.x, last.y);
+                ctx.lineTo(p.x, p.y);
+                ctx.stroke();
+                last = p;
+                e.preventDefault();
+            }
+            function end() { drawing = false; last = null; }
+
+            canvas.addEventListener('mousedown', start);
+            canvas.addEventListener('mousemove', move);
+            window.addEventListener('mouseup', end);
+            canvas.addEventListener('touchstart', start, { passive: false });
+            canvas.addEventListener('touchmove', move, { passive: false });
+            canvas.addEventListener('touchend', end);
+
+            btnErase.addEventListener('click', () => { erasing = !erasing; btnErase.classList.toggle('active', erasing); });
+            btnClear.addEventListener('click', () => { ctx.clearRect(0, 0, canvas.width, canvas.height); });
+            btnSave.addEventListener('click', () => {
+                const a = document.createElement('a');
+                a.href = canvas.toDataURL('image/png');
+                a.download = 'dessin.png';
+                a.click();
+            });
+        })();
+
+
+        /* ===== To-Do ===== */
+        (() => {
+            const LS_KEY = 'todo_items_v1';
+            const input = document.getElementById('td-input');
+            const addBtn = document.getElementById('td-add');
+            const list = document.getElementById('td-list');
+            const filters = document.querySelectorAll('.td-filter');
+            const clearDone = document.getElementById('td-clear-done');
+
+            let items = JSON.parse(localStorage.getItem(LS_KEY) || '[]');
+            let filter = 'all';
+
+            function save() { localStorage.setItem(LS_KEY, JSON.stringify(items)); }
+            function render() {
+                list.innerHTML = '';
+                items.filter(it => {
+                    if (filter === 'active') return !it.done;
+                    if (filter === 'done') return it.done;
+                    return true;
+                }).forEach((it, idx) => {
+                    const li = document.createElement('li');
+                    li.className = 'td-item';
+
+                    const cb = document.createElement('input');
+                    cb.type = 'checkbox';
+                    cb.checked = it.done;
+                    cb.addEventListener('change', () => { it.done = cb.checked; save(); render(); });
+
+                    const title = document.createElement('div');
+                    title.className = 'td-title' + (it.done ? ' done' : '');
+                    title.textContent = it.text;
+
+                    // édition au double-clic
+                    title.addEventListener('dblclick', () => {
+                        const txt = prompt('Modifier la tâche :', it.text);
+                        if (txt != null) { it.text = txt.trim(); save(); render(); }
+                    });
+
+                    const del = document.createElement('button');
+                    del.className = 'td-del';
+                    del.innerHTML = '<i class="fas fa-times"></i>';
+                    del.addEventListener('click', () => { items = items.filter(x => x !== it); save(); render(); });
+
+                    li.appendChild(cb); li.appendChild(title); li.appendChild(del);
+                    list.appendChild(li);
+                });
+            }
+
+            function addTask() {
+                const txt = input.value.trim();
+                if (!txt) return;
+                items.unshift({ text: txt, done: false });
+                input.value = '';
+                save(); render();
+            }
+
+            addBtn.addEventListener('click', addTask);
+            input.addEventListener('keydown', (e) => { if (e.key === 'Enter') addTask(); });
+
+            filters.forEach(f => f.addEventListener('click', () => {
+                filters.forEach(x => x.classList.remove('active'));
+                f.classList.add('active');
+                filter = f.dataset.filter || 'all';
+                render();
+            }));
+
+            clearDone.addEventListener('click', () => {
+                items = items.filter(it => !it.done);
+                save(); render();
+            });
+
+            render();
+        })();
+
+
+
+        /* ===== Media Player ===== */
+        (() => {
+            const video = document.getElementById('mp-video');
+            const audio = document.getElementById('mp-audio');
+            const playlistEl = document.getElementById('mp-playlist');
+            const seek = document.getElementById('mp-seek');
+            const vol = document.getElementById('mp-volume');
+            const playBtn = document.getElementById('mp-play');
+            const prevBtn = document.getElementById('mp-prev');
+            const nextBtn = document.getElementById('mp-next');
+            const modeSel = document.getElementById('mp-mode');
+            const titleEl = document.getElementById('mp-title');
+
+            // Exemples basés sur tes assets. Modifie les chemins selon tes fichiers.
+            const playlist = [
+                { type: 'video', title: 'AKOR Présentation', src: 'assets/img/tantelyorionakor.mp4' },
+                { type: 'video', title: 'ICM Interview', src: 'assets/img/tantelyorion.mp4' },
+                { type: 'audio', title: 'Studio Sifaka – 13/07/2023', src: 'assets/img/2023-07-13 Fandaharana KETRIKA SY KANDRA  AUTOFORMATION.mp3' }
+            ];
+
+            let index = 0;
+
+            function renderPlaylist() {
+                playlistEl.innerHTML = '';
+                playlist.forEach((item, i) => {
+                    const li = document.createElement('li');
+                    li.textContent = (item.type === 'audio' ? '🎵 ' : '🎬 ') + item.title;
+                    if (i === index) li.classList.add('active');
+                    li.addEventListener('dblclick', () => { index = i; load(true); });
+                    playlistEl.appendChild(li);
+                });
+            }
+
+            function setModeVisibility(forceMode) {
+                const mode = forceMode || modeSel.value;
+                if (mode === 'audio') { audio.style.display = 'block'; video.style.display = 'none'; }
+                else if (mode === 'video') { audio.style.display = 'none'; video.style.display = 'block'; }
+                else { // auto
+                    const cur = playlist[index];
+                    if (cur.type === 'audio') { audio.style.display = 'block'; video.style.display = 'none'; }
+                    else { audio.style.display = 'none'; video.style.display = 'block'; }
+                }
+            }
+
+            function currentElement() {
+                const cur = playlist[index];
+                return (modeSel.value === 'audio' || (modeSel.value === 'auto' && cur.type === 'audio')) ? audio : video;
+            }
+
+            function load(autoplay = false) {
+                const cur = playlist[index];
+                titleEl.textContent = `Media.exe — ${cur.title}`;
+                setModeVisibility();
+                audio.pause(); video.pause();
+                if (cur.type === 'audio') {
+                    audio.src = cur.src; audio.currentTime = 0;
+                    if (autoplay) audio.play();
+                } else {
+                    video.src = cur.src; video.currentTime = 0;
+                    if (autoplay) video.play();
+                }
+                renderPlaylist();
+            }
+
+            function playPause() {
+                const el = currentElement();
+                if (el.paused) el.play(); else el.pause();
+            }
+
+            playBtn.addEventListener('click', playPause);
+            prevBtn.addEventListener('click', () => { index = (index - 1 + playlist.length) % playlist.length; load(true); });
+            nextBtn.addEventListener('click', () => { index = (index + 1) % playlist.length; load(true); });
+            modeSel.addEventListener('change', () => setModeVisibility());
+
+            [audio, video].forEach(el => {
+                el.addEventListener('timeupdate', () => {
+                    const p = el.currentTime / (el.duration || 1);
+                    seek.value = Math.floor(p * 100);
+                });
+                el.addEventListener('play', () => playBtn.innerHTML = '<i class="fas fa-pause"></i>');
+                el.addEventListener('pause', () => playBtn.innerHTML = '<i class="fas fa-play"></i>');
+                el.addEventListener('ended', () => nextBtn.click());
+            });
+
+            seek.addEventListener('input', () => {
+                const el = currentElement();
+                el.currentTime = (seek.value / 100) * (el.duration || 0);
+            });
+            vol.addEventListener('input', () => {
+                audio.volume = vol.value;
+                video.volume = vol.value;
+            });
+
+            renderPlaylist();
+            load(false);
+        })();
+
+
+    </script>
+
+    <script>
+        const desktopIcons = document.querySelectorAll('.desktop-icon');
+        const menuItems = document.querySelectorAll('.menu-item');
+
+        desktopIcons.forEach(icon => {
+            icon.addEventListener('dblclick', function () {
+                const windowId = this.dataset.window;
+                openWindow(windowId);
+            });
+        });
+
+        menuItems.forEach(item => {
+            item.addEventListener('click', function () {
+                const windowId = this.dataset.window;
+                openWindow(windowId);
+            });
+        });
+
+    </script>
+    <script>
+        // Gestion de l'icône Éducation dans la barre des tâches
+        const taskbarIcons = document.querySelectorAll('.taskbar-icon');
+
+        taskbarIcons.forEach(icon => {
+            icon.addEventListener('click', function () {
+                const windowId = this.dataset.window;
+                const window = document.querySelector(`.window[data-window="${windowId}"]`);
+
+                if (window.classList.contains('active')) {
+                    closeWindow(window);
+                } else {
+                    openWindow(windowId);
+                }
+            });
+        });
+
+    </script>
+</body>
+
+</html>

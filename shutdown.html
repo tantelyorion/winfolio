@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Tantely Orion</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg1: #0c1b2a; 
+      --bg2: #091521; 
+      --text: #e8f1ff; 
+      --accent: #5aa2ff;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0 }
+    html, body { height: 100% }
+    body {
+      display: flex; 
+      align-items: center; 
+      justify-content: center;
+      background: radial-gradient(1200px 600px at 50% 30%, var(--bg1), var(--bg2));
+      color: var(--text); 
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased; 
+      user-select: none;
+      overflow: hidden;
+      transition: all 0.5s ease;
+    }
+
+    /* Écran de confirmation */
+    .confirm-screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .confirm-box {
+      background: var(--bg1);
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      max-width: 500px;
+      width: 90%;
+      animation: fadeIn 0.3s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .confirm-title {
+      font-size: 24px;
+      margin-bottom: 15px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .confirm-message {
+      margin-bottom: 25px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .confirm-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .confirm-btn {
+      padding: 10px 25px;
+      border-radius: 4px;
+      cursor: pointer;
+      border: none;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      min-width: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .confirm-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+    .confirm-btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-yes {
+      background: #5aa2ff;
+      color: white;
+    }
+    .btn-no {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text);
+    }
+
+    /* Écran d'arrêt */
+    .shutdown-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+    }
+
+    .logo {
+      font-size: 100px;
+      color: #5aa2ff;
+      margin-bottom: 30px;
+      filter: drop-shadow(0 6px 18px rgba(90, 162, 255, 0.3));
+      animation: fadeInLogo 1s ease-out;
+    }
+    @keyframes fadeInLogo {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .shutdown-text {
+      margin-top: 20px;
+      font-size: 22px;
+      letter-spacing: 0.3px;
+      opacity: 0.9;
+      animation: fadeInText 1s ease-out 0.3s both;
+    }
+    @keyframes fadeInText {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 0.9; transform: translateY(0); }
+    }
+
+    .dots::after {
+      content: "";
+      display: inline-block;
+      width: 1.2em;
+      text-align: left;
+      animation: dots 1.4s steps(4, end) infinite;
+    }
+    @keyframes dots {
+      0% { content: "" }
+      25% { content: "." }
+      50% { content: ".." }
+      75% { content: "..." }
+      100% { content: "" }
+    }
+
+    /* Loader identique à la page de démarrage */
+    .progress-container {
+      width: 300px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      overflow: hidden;
+      position: relative;
+      margin-top: 40px;
+      opacity: 0;
+      animation: fadeInProgress 0.5s ease-out 0.6s forwards;
+    }
+    @keyframes fadeInProgress {
+      to { opacity: 1; }
+    }
+    
+    .progress-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(to right, #0078d7, #00a8f0);
+      transition: width 0.1s linear;
+    }
+
+    .blackout {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 1.5s ease;
+      z-index: 75;
+    }
+    .blackout.on { opacity: 1 }
+
+    /* Écran de fin */
+    .end-screen {
+      position: fixed;
+      inset: 0;
+      display: none;
+      background: #000;
+      z-index: 80;
+    }
+    .end-screen.show { 
+      display: block;
+    }
+
+    /* Notification toast */
+    .toast {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 15px 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      animation: toastFadeInOut 3s ease-in-out forwards;
+    }
+    @keyframes toastFadeInOut {
+      0% { opacity: 0; transform: translate(-50%, -40%); }
+      10% { opacity: 1; transform: translate(-50%, -50%); }
+      90% { opacity: 1; transform: translate(-50%, -50%); }
+      100% { opacity: 0; transform: translate(-50%, -60%); }
+    }
+
+    /* Améliorations pour mobile */
+    @media (max-width: 480px) {
+      .confirm-box { padding: 25px 15px; }
+      .confirm-title { font-size: 20px; }
+      .logo { font-size: 80px; }
+      .shutdown-text { font-size: 18px; }
+      .progress-container { width: 250px; }
+      .confirm-buttons {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .confirm-btn {
+        width: 100%;
+      }
+      .toast {
+        width: 90%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Écran de confirmation -->
+  <div class="confirm-screen" id="confirmScreen">
+    <div class="confirm-box">
+      <div class="confirm-title">
+        <i class="fas fa-power-off"></i>
+        Arrêter l'ordinateur
+      </div>
+      <div class="confirm-message">
+        Voulez-vous vraiment arrêter votre ordinateur ?<br>
+        Tous les programmes non enregistrés seront fermés.
+      </div>
+      <div class="confirm-buttons">
+        <button class="confirm-btn btn-yes" id="confirmYes">
+          <i class="fas fa-check"></i>Oui
+        </button>
+        <button class="confirm-btn btn-no" id="confirmNo">
+          <i class="fas fa-times"></i>Non
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Écran d'arrêt -->
+  <div class="shutdown-screen" id="shutdownScreen">
+    <div class="logo">
+      <i class="fab fa-windows"></i>
+    </div>
+    <div class="shutdown-text">
+      <span class="dots">Arrêt de Windows en cours</span>
+    </div>
+    <div class="progress-container" id="progressContainer">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </div>
+
+  <!-- Fondu au noir -->
+  <div class="blackout" id="blackout"></div>
+
+  <!-- Écran de fin -->
+  <div class="end-screen" id="endScreen"></div>
+
+  <audio id="shutdownSound" src="assets/Microsoft Windows XP Shutdown Sound.mp3" preload="auto"></audio>
+
+  <script>
+    // Éléments DOM
+    const confirmScreen = document.getElementById('confirmScreen');
+    const shutdownScreen = document.getElementById('shutdownScreen');
+    const blackout = document.getElementById('blackout');
+    const endScreen = document.getElementById('endScreen');
+    const shutdownSound = document.getElementById('shutdownSound');
+    const confirmYes = document.getElementById('confirmYes');
+    const confirmNo = document.getElementById('confirmNo');
+    const progressBar = document.getElementById('progressBar');
+
+    // Configuration
+    const config = {
+      soundDelay: 800,          // Délai avant son après confirmation
+      fadeStartDelay: 1500,     // Délai avant fondu
+      fadeDuration: 2000,       // Durée du fondu
+      endDelay: 1000,           // Délai avant écran final
+      closeDelay: 3000,         // Délai avant fermeture
+      soundRetryInterval: 300,  // Intervalle de réessai du son
+      progressDuration: 4000,   // Durée de la barre de progression
+      toastDuration: 3000       // Durée d'affichage du toast
+    };
+
+    // Initialisation
+    document.addEventListener('DOMContentLoaded', () => {
+      prepareAudio();
+    });
+
+    function prepareAudio() {
+      shutdownSound.volume = 0.5;
+      shutdownSound.muted = false;
+      
+      // Tenter une première lecture silencieuse pour débloquer l'audio
+      const promise = shutdownSound.play().catch(e => {
+        console.log("Initialisation audio:", e.message);
+      });
+      
+      if (promise !== undefined) {
+        promise.then(() => {
+          shutdownSound.pause();
+          shutdownSound.currentTime = 0;
+        });
+      }
+    }
+
+    // Gestion des boutons
+    confirmYes.addEventListener('click', startShutdown);
+    confirmNo.addEventListener('click', cancelShutdown);
+
+    function startShutdown() {
+      // Masquer la confirmation
+      confirmScreen.style.opacity = '0';
+      confirmScreen.style.pointerEvents = 'none';
+      
+      // Afficher l'écran d'arrêt
+      setTimeout(() => {
+        confirmScreen.style.display = 'none';
+        shutdownScreen.style.display = 'flex';
+        
+        // Démarrer l'animation de la barre de progression
+        animateProgressBar();
+        
+        // Jouer le son après un léger délai
+        setTimeout(() => {
+          playShutdownSoundWithRetry();
+          
+          // Démarrer le fondu au noir
+          setTimeout(() => {
+            blackout.classList.add('on');
+            
+            // Afficher l'écran final
+            setTimeout(() => {
+              shutdownScreen.style.display = 'none';
+              endScreen.classList.add('show');
+              
+              // Afficher la notification toast
+              showToast();
+              
+            }, config.endDelay);
+          }, config.fadeStartDelay);
+        }, config.soundDelay);
+      }, 300);
+    }
+
+    function animateProgressBar() {
+      let width = 0;
+      const interval = setInterval(() => {
+        width += 1;
+        progressBar.style.width = width + '%';
+        if (width >= 100) {
+          clearInterval(interval);
+        }
+      }, config.progressDuration / 100);
+    }
+
+    function cancelShutdown() {
+      confirmScreen.style.opacity = '0';
+      confirmScreen.style.pointerEvents = 'none';
+      setTimeout(() => {
+        window.location.href = 'main.html';
+      }, 300);
+    }
+
+    function playShutdownSoundWithRetry() {
+      shutdownSound.volume = 0.5;
+      const playPromise = shutdownSound.play();
+      
+      if (playPromise !== undefined) {
+        playPromise.catch(e => {
+          console.error("Erreur de lecture du son:", e);
+          setTimeout(playShutdownSoundWithRetry, config.soundRetryInterval);
+        });
+      }
+    }
+
+    function showToast() {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.innerHTML = `
+        <i class="fas fa-check-circle"></i>
+        <span>Simulation terminée - Vous pouvez fermer cet onglet</span>
+      `;
+      
+      document.body.appendChild(toast);
+      
+      // Supprimer le toast après l'animation
+      setTimeout(() => {
+        toast.remove();
+      }, config.toastDuration);
+    }
+
+    shutdownSound.onended = function() {
+      console.log("Son d'arrêt terminé");
+    };
+  </script>
+</body>
+</html>
